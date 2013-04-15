@@ -7,7 +7,7 @@ Let us study a simple workflow which demonstrated the concept of task types and 
     "name": "Wf_sqrsum", 
     "functions": [ {  // array of functions used by workflow tasks
         "name": "add",
-        "module":"functions"
+        "module":"functions" // name of node module which implements the function
     }, {
         "name": "sqr",
         "module":"functions"
@@ -16,13 +16,13 @@ Let us study a simple workflow which demonstrated the concept of task types and 
         "name": "Sqr",
 	"type": "foreach",
         "function": "sqr",
-        "ins": [ 0, 1, 2 ],   // this array contains indexes in the "data" array
-        "outs": [ 3, 4, 5 ]
+        "ins": [ 0, 1, 2 ],   // signals consumed by this task (indexes of the "data" array)
+        "outs": [ 3, 4, 5 ]   // signals emitted by this task
     }, {
         "name": "Add",
 	"type": "task",
         "function": "add",
-        "ins": [ 3, 4, 5 ],
+        "ins": [ 3, 4, 5 ],   // this task consumes signals emitted by the previous task
         "outs": [ 6 ]
     } ],
     "data": [ {  // array of all signals exchanged between tasks
