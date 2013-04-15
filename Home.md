@@ -3,7 +3,7 @@ This is the default task behavior. A regular task (i) waits for all data inputs;
 [[task-regular.png|align=left]]
 
 ### Serial foreach
-A serial foreach task waits for all its data inputs one-by-one, in sequence. When the currently awaited data input arrives, the function is invoked, and its result is emitted to the corresponding data output. The task  specification MUST contain the same number of data inputs and outputs which must be assigned to the first N input/output ports (assuming N is the number of all data ins/outs). 
+A serial foreach task waits for all its data inputs one-by-one, in sequence. When the currently awaited data input arrives, the function is passed this input and invoked, its result is emitted to the corresponding data output, and the task waits for the next data input, or finishes execution if all data inputs have been processed. The task  specification MUST contain the same number of data inputs and outputs which must be assigned to the first N input/output ports (assuming N is the number of all data ins/outs). 
 
 [[task-foreach.png]]
 
