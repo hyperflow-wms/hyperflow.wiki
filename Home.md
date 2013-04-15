@@ -11,7 +11,7 @@ This is the default task behavior. A regular task (i) waits for all data inputs;
 * Optionally one control output (name "done" is recommended)
 
 **Function**:
-* `ins` and `outs` arrays contain, respectively, all data inputs and outputs.
+* `ins` and `outs` arrays contain, respectively, all data inputs and outputs (ins[0] contains in1, outs[0] contains out1, etc.).
 
 
 ### Serial foreach
