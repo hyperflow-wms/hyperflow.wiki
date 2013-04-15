@@ -2,21 +2,21 @@ Let us study a simple workflow which demonstrated the concept of task types and 
 
 [[wf-sqrsum.png]]
 
-``
+```js
 {
-    "name": "Wf_sqrsum",
-    "functions": [ {
+    "name": "Wf_sqrsum", 
+    "functions": [ {  // array of functions used by workflow tasks
         "name": "add",
         "module":"functions"
     }, {
         "name": "sqr",
         "module":"functions"
     } ],
-    "tasks": [ {
+    "tasks": [ {  // array of tasks
         "name": "Sqr",
 	"type": "foreach",
         "function": "sqr",
-        "ins": [ 0, 1, 2 ],
+        "ins": [ 0, 1, 2 ],   // this array contains indexes in the "data" array
         "outs": [ 3, 4, 5 ]
     }, {
         "name": "Add",
@@ -25,7 +25,7 @@ Let us study a simple workflow which demonstrated the concept of task types and 
         "ins": [ 3, 4, 5 ],
         "outs": [ 6 ]
     } ],
-    "data": [ {
+    "data": [ {  // array of all signals exchanged between tasks
         "name": "arg1"
     }, {
         "name": "arg2"
@@ -40,8 +40,8 @@ Let us study a simple workflow which demonstrated the concept of task types and 
     }, {
         "name": "sum"
     } ],
-    "ins": [ 0, 1, 2 ],
-    "outs": [ 6 ]
+    "ins": [ 0, 1, 2 ],  // inputs of the whole workflow
+    "outs": [ 6 ]        // outputs of the whole workflow
 }
-``
+```
 
