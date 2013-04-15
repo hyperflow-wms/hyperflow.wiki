@@ -15,7 +15,7 @@ The  splitter task consumes a single data input and emits a sequence of data out
 **Inputs**:
 * MUST have exactly ONE data port (data to be splitted); it MUST be the first input port
 * MUST have control NEXT port (triggers emission of the next chunk)
-* MAY have control DONE port (commands to finish the task instead of emitting the next chunk or waiting for the next signal)
+* MAY have control DONE port (commands the task to finish execution immediately after processing of the current chunk is finished)
 
 **Outputs**:
 * MUST have exactly ONE data port (emits consecutive chunks of input); it must be the 1st output port
