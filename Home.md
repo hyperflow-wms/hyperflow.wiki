@@ -8,7 +8,9 @@ A serial foreach task waits for all its data inputs one-by-one, in sequence. Whe
 [[task-foreach.png]]
 
 ### Splitter
-This spliter task consumes a single data input and emits a sequence of data outputs. Typically the splitter is used for splitting the input into chunks, but this is not necessary: any other behavior which fits this behavior (single input - sequence of outputs) is possible. 
+The  splitter task consumes a single data input and emits a sequence of data outputs. Typically the splitter is used for splitting the input into chunks, but this is not necessary: any other behavior which fits this behavior (single input - sequence of outputs) is possible. 
+
+[[task-splitter.png]]
 
 **Inputs**:
 * MUST have exactly ONE data port (data to be splitted); it MUST be the first input port
@@ -25,8 +27,6 @@ This spliter task consumes a single data input and emits a sequence of data outp
 * The task does not specify how to split the data - it's baked into the the function (e.g. split file into lines, collection into items, etc.)
 * In the future, the engine will inject a second parameter to the function: the current chunk number to be returned ('i'), to facilitate stateless implementations of the splitting function. 
  
-[[task-splitter.png]]
-
 ###Sticky service
 description
 [[task-stickyservice.png]]
