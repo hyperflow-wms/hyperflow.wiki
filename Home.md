@@ -1,15 +1,15 @@
 1. Regular task
-
+description
 [[task-regular.png]]
 
-2. Serial foreach
-
+1. Serial foreach
+description
 [[task-foreach.png]]
 
-3. Splitter
-
+1. Splitter
+description
 [[task-splitter.png]]
 
-4. Sticky service
-
+1. Sticky service
+description
 [[task-stickyservice.png]]
