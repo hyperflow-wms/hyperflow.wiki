@@ -72,4 +72,4 @@ The task invokes the function when (i) signals to all input data ports have arri
 * MUST have control DONE port (emitted as a last signal, right before the task finishes execution)
 
 **Function**:
-* `ins` and `outs` arrays contain exactly one element: the currently processed data input and corresponding data output.
+* * `ins` and `outs` arrays always contain, respectively, all data inputs and outputs.
