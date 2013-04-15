@@ -32,6 +32,6 @@ A "sticky" service task behaves, first of all, as a "service", i.e. after invoki
  
 [[task-stickyservice.png]]
 
-The task invokes the function when (i) signals to all input data ports have arrived AND (ii) a signal to the NEXT control port was received. This means that, once all data inputs have been received once, further processing can be triggered only by the NEXT signal. This behavior is useful in cases where some inputs stay the same while others are replaced in each "iteration". For example, the following workflow computes a word count for each line of an input file. A splitter consumes a file and emits consecutive lines to a sticky service which computes the word count. 
+The task invokes the function when (i) signals to all input data ports have arrived AND (ii) a signal to the NEXT control port was received. This means that, once all data inputs have been received, further NEXT signals will trigger processing for the current set of data inputs. Such a behavior is useful in cases where some inputs stay the same while others are replaced in each "iteration". For example, the following workflow computes a word count for each line of an input file. A splitter consumes a file and emits consecutive lines to a sticky service which computes the word count. 
 
 [[wf-wordcount.png]]
