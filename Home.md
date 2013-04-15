@@ -1,9 +1,9 @@
 ### Regular task
-This is the default task behavior. A regular task (i) waits for all data inputs;(ii) once they arrive, invokes the task function; (iii) emits all data outputs which are supposed to be returned by the function. A regular task may have a control output to which a signal is emitted after the task is finished and signals to all data inputs have been emitted.  
+This is the default task behavior. A regular task (i) waits for all data inputs;(ii) once they arrive, invokes the task function; (iii) emits all data outputs which are supposed to be returned by the function. A regular task MAY have a control output to which a signal is emitted after the task is finished and signals to all data inputs have been emitted.  
 [[task-regular.png|align=left]]
 
 ### Serial foreach
-A serial foreach task waits for all its data inputs one-by-one, in sequence. When the currently awaited data input arrives, the function is passed this input and invoked, its result is emitted to the corresponding data output, and the task waits for the next data input, or finishes execution if all data inputs have been processed. The task  specification MUST contain the same number of data inputs and outputs which must be assigned to the first N input/output ports (assuming N is the number of all data ins/outs). 
+A serial foreach task waits for all its data inputs one-by-one, in sequence. When the currently awaited data input arrives, the function is passed this input and invoked, its result is emitted to the corresponding data output, and the task waits for the next data input, or finishes execution if all data inputs have been processed. The task  specification MUST contain the same number of data inputs and outputs which must be assigned to the first N input/output ports (assuming N is the number of all data ins/outs). A serial foreach task MAY have a control output to which a signal is emitted after emitting all data outputs and right before the task finishes execution.
 
 [[task-foreach.png]]
 
