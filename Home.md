@@ -28,5 +28,10 @@ The  splitter task consumes a single data input and emits a sequence of data out
 * In the future, the engine will inject a second parameter to the function: the current chunk number to be returned ('i'), to facilitate stateless implementations of the splitting function. 
  
 ###Sticky service
-description
+A "sticky" service task behaves, first of all, as a "service", i.e. after invoking the function and emitting data outputs, the task does not finish execution, but returns to the initial state awaiting input signals. Thus, the task can serve many requests ("rounds" of processing). In the "sticky" service variant, data input signals behave in a special way: they "stick" to the ports, i.e. they remain present for the whole lifetime of the task or until replaced by other signals. 
+ 
 [[task-stickyservice.png]]
+
+The task invokes the function when (i) signals to all input data ports have arrived AND (ii) a signal to the NEXT control port was received. This means that, once all data inputs have been received once, further processing can be triggered only by the NEXT signal. This behavior is useful in cases where some inputs stay the same while others are replaced in each "iteration". For example, the following workflow computes a word count for each line of an input file. A splitter consumes a file and emits consecutive lines to a sticky service which computes the word count. 
+
+[[wf-wordcount.png]]
