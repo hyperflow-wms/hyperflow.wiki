@@ -1,6 +1,6 @@
 1. Regular task
 description
-[[task-regular.png]]
+[[task-regular.png|float]]
 
 1. Serial foreach
 description
