@@ -8,7 +8,7 @@ A serial foreach task waits for all its data inputs one-by-one, in sequence. Whe
 [[task-foreach.png]]
 
 ### Splitter
-The  splitter task consumes a single data input and emits a sequence of data outputs. Typically the splitter is used for splitting the input into chunks, but this is not necessary: any other behavior which fits this behavior (single input - sequence of outputs) is possible. 
+The  splitter task consumes a single data input and emits a sequence of data outputs. Typically the splitter is used for splitting the input into chunks, but this is not necessary: any other function which fits this general behavior (single input - sequence of outputs) is possible. 
 
 [[task-splitter.png]]
 
