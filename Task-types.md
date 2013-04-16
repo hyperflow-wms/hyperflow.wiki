@@ -48,7 +48,7 @@ The  splitter task consumes a single data input and emits a sequence of data out
 
 **Function**:
 * `ins` and `outs` always contain the single input and the single output data element of the task. 
-* In the future, the engine will inject a second parameter to the function: the current chunk number to be returned ('i'), to facilitate stateless implementations of the splitting function. Thus `ins[0]` will contain the input data element, while `ins[1]` will contain the current chunk number.
+* In the future, the engine will inject a second parameter to the function: the current chunk number to be returned (`i`), to facilitate stateless implementations of the splitting function. Thus `ins[0]` will contain the input data element, while `ins[1]` will contain the current chunk number.
 * Each invocation of `f(x)` should return the next chunk of data `x` or `null` if there are no more chunks
 * The task does not specify how to split the data - it's baked into the the function (e.g. split file into lines, collection into items, etc.)
  
