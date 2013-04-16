@@ -62,12 +62,12 @@ The task invokes the function when a signal is present on all input data ports A
 [[wf-wordcount.png]]
 
 **Inputs**:
-* Zero or more data inputs which must be assigned to the first N ports (N being the total number od data ins).
+* Zero or more data inputs which must be assigned to the first N ports (N being the total number of data ins).
 * MUST have control NEXT port (triggers the next processing "round" - as soon as all data input signals have arrived).
 * MAY have control DONE port (commands the task to finish execution immediately after the current processing "round" is finished)
 
 **Outputs**:
-* Zero or more data outputs which must be assigned to the first M ports (M being the total number od data outs).
+* Zero or more data outputs which must be assigned to the first M ports (M being the total number of data outs).
 * MAY have control NEXT port (emitted after the data outputs of the current processing "round" have been emitted)
 * MUST have control DONE port (emitted as a last signal, right before the task finishes execution)
 
