@@ -1,4 +1,4 @@
-### Dataflow process
+### Dataflow
 This is the default process behavior: (i) wait for all data input signals; (ii) invoke the task function passing the inputs; (iii) emits all output signals (which are supposed to be returned by the function).  
 
 [[task-regular.png|align=left]]
