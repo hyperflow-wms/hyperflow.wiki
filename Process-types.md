@@ -4,7 +4,8 @@ This is the default process behavior: (i) wait for all data input signals; (ii) 
 [[task-regular.png|align=left]]
 
 **Inputs**:
-* At least one data input
+* Zero or more data inputs
+* In case there are zero data inputs, there should be defined the ``firingInterval`` attribute which specifies (in milisecond) the interval rate at which the function of the process should be invoked.
 
 **Outputs**:
 * At least one data output
