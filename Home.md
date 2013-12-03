@@ -1,6 +1,6 @@
 HyperFlow provides a simple but powerful model of computation and execution engine for complex workflow applications. In HyperFlow, a workflow is defined as a set of **processes** performing well-defined **functions** and exchanging **signals**.
 
-A simple workflow which computes a sum of squares of three numbers is shown below. It is composed of two processes: the first one computes in parallel the squares, the second one waits for all outputs of the first process, computes the sume, and emits it as a result. 
+A simple workflow which computes a sum of squares of three numbers is shown below. It is composed of two processes: the first one computes in parallel the squares, the second one waits for all outputs of the first process, computes the sume, and emits it as a result. Read more about available [[process types|Process-types]].
 
 [[wf-sqrsum.png]]
 
@@ -51,5 +51,3 @@ This workflow is expressed in a simple JSON format as follows.
   "outs": [ "sum" ]
 }
 ```
-
-Read more about available [[process types|Process-types]].
