@@ -50,7 +50,7 @@ consecutive data outputs, and when there are no more data outputs left, the func
 * Each invocation of `f(x)` should return the next chunk of data `x` or `null` if there are no more chunks
 * The process does not specify how to split the data - it's baked into the the function (e.g. split file into lines, collection into items, etc.)
  
-### Splitter
+### Choice
 A choice process behaves similarly to dataflow but in each firing it may emit only some or none of its output signals. To this end, the function of the choice task must explicitly set a flag to denote which of the outputs should be emitted. This behavior is very useful for such patterns as conditional execution, data filtering or data routing
 
 **Inputs**:
