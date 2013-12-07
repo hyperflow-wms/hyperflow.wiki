@@ -25,7 +25,7 @@ Once fired, the function of the process, using the Twitter search API, retrieves
 twit.get('/search/tweets', options, function(err, data, response) {
   // ... code omitted //
   data.statuses.forEach(function(t) {
-       outs[0].data.push(t); // every element array data will be emitted as a separate signal
+       outs[0].data.push(t); // all elements of array 'data' will be emitted as separate signals
   });
   cb(null, outs);
 }
