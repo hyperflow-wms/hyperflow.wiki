@@ -1,7 +1,7 @@
 ### Streaming Map/Reduce ###
 The following workflow performs a streaming Map/Reduce analysis of tweets about Krakow. It demonstrates an important feature of the HyperFlow workflow model: operation as a continuous process network. Every process works according to the following cycle:
-* __Awaiting signals__. Received signals are queued on the input ports. 
-* __Invoking the function__. If a firing condition is fulfilled, i.e. the set of signals required for firing of the process has been received, these signals are consumed (removed from the queues) and the function of the process is invoked.
+* __Awaiting signals__. Signals received by a proces are queued on its input ports. 
+* __Invoking the function__ (firing). If a firing condition is fulfilled, i.e. the set of signals required for firing of the process has been received, these signals are consumed (removed from the queues) and the function of the process is invoked.
 * __Emitting output signals__. Outputs returned by the function are emitted as signals. The process is ready for the next firing. 
 
 [[wf-mapreduce.png]]
