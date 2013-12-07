@@ -1,5 +1,9 @@
 ### Streaming Map/Reduce ###
-The following workflow works continuously and performs a Map/Reduce analysis of tweets about Krakow. 
+The following workflow performs a streaming Map/Reduce analysis of tweets about Krakow. It demonstrates an important feature of the HyperFlow workflow model: operation as a continuous process network. Every process works according to the following cycle:
+* __Awaiting signals__. Received signals are queued on the input ports. 
+* __Invoking the function__. If a firing condition is fulfilled, i.e. a set of signals required for firing of the process is present on the queues, these signals are consumed (removed from the queues) and the function of the process is invoked.
+* __Emitting output signals__. Outputs returned by the function are emitted as signals. The process is ready for the next firing. 
+
 [[wf-mapreduce.png]]
 
 The first process of the workflow (**TweetSource**) is a **source** process: it has no input signals, just regularly emits output signals -- recent tweets about Krakow. To this end, the process is configured with attribute `firingInterval: 15000` which tells the engine to fire the process every 15 seconds. The process is actually defined as dataflow: 
