@@ -78,7 +78,7 @@ Currently two types of control signals are distinguished: **next** and **done**;
 
 A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, succesive lines of the file will be produced only after **match** is ready to process them. 
 
-Every input signal of a task can be declared **sticky**. Note that it is an attribute of a task input port, not the signal itself. Signals arriving on sticky ports are processed in a different way than other signals: 
+Every input signal of a process can be declared **sticky**. Note that it is an attribute of a process input port, not the signal itself. Signals arriving on sticky ports are processed in a different way than other signals: 
 * When a signal is consumed from a sticky port, it is not removed (it can be consumed again immediately);
 * When a signal arrives at a sticky port, it is not queued; instead, it replaces the current signal. 
 
