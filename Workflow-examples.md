@@ -43,9 +43,11 @@ function partitionTweets(ins, outs, executor, config, cb) {
 }
 ```
 
-The **Mappers** parse tweets to retrieve keywords - URIs, user names, hash tags and words - and emit them as pairs `(keyword, count)` are to the Reducers. Again, a Mapper is defined as a __choice__ process in order to partition the keywords among available schedulers. Similarly, the CRC checksum of the keyword is used for this purpose. 
+The **Mappers** parse tweets to retrieve keywords - URIs, user names, hash tags and words - and emit them as pairs `(keyword, count)` to the Reducers. Again, Mappers are defined as __choice__ processes in order to partition the keywords among available schedulers. Similarly, the CRC checksum of the keyword is used to determine to which Reducer a given pair should be sent.  
 
-Finally, the **Reducers** aggregate the pairs received from Reducers (in this case just count the number of occurrences of keywords). Though not currently implemented, the Reducers could update the aggregated statistics in a database. 
+Finally, the **Reducers** aggregate the pairs received from Mappers (in this case just count the number of keyword occurrences). Though not currently implemented, the Reducers could update the aggregated statistics in a database. 
 
 ### Grep File ###
+The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this exmple are: **control signals** and **sticky ports**.
+
 [[wf-grepfile.png]]
