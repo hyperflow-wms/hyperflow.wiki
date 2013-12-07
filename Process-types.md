@@ -1,10 +1,11 @@
-### Dataflow process
+### Dataflow
 This is the default process behavior: (i) wait for all data input signals; (ii) invoke the task function passing the inputs; (iii) emits all output signals (which are supposed to be returned by the function).  
 
 [[task-regular.png|align=left]]
 
 **Inputs**:
-* At least one data input
+* Zero or more data inputs
+* In the case there are zero data inputs, there should be defined the ``firingInterval`` attribute which specifies (in milisecond) the interval rate at which the function of the process should be invoked.
 
 **Outputs**:
 * At least one data output
