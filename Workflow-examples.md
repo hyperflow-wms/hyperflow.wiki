@@ -69,10 +69,10 @@ The next workflow performs a 'grep' on a text file: it reads the file line by li
 * control signals with certain names have special influence on the behavior of most processes.
 
 Currently two types of control signals are distinguished: **next** and **done**; their semantics is as follows:
-1. ``next`` signal: 
+   1. ``next`` signal: 
 * if present on __input__, is required for the process to fire in addition to data signals;
 * if present on __output__, is emitted after every firing of the process.
-2. ``done`` signal:
+   1. ``done`` signal:
 * if present on __input__, will cause the process to terminate (if the process is currently firing, it will be allowed to finish and emit output signals);
 * if present on __output__, is emitted after the process terminates.
 
