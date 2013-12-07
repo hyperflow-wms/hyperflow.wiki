@@ -14,7 +14,7 @@ The first process of the workflow (**TweetSource**) is a **source** process: it 
   "outs": [ 0 ]
 }
 ```
-Once fired, the function of the process, using the Twitter search API, retrieves all new tweets posted since the last firing. Next, the tweets are returned as an array of results which will be emitted by the engine as separate signals. In other words, the process can produce zero or more signals in ich firing. Let's have a look how this part is implemented in the task's function:
+Once fired, the function of the process, using the Twitter search API, retrieves all new tweets posted since the last firing. Next, the tweets are returned as an array of results which will be emitted by the engine as separate signals. In other words, the process can produce zero or more signals in each firing. Let's have a look how this part is implemented in the task's function:
 
 ```js
 ...
@@ -28,7 +28,17 @@ twit.get('/search/tweets', options, function(err, data, response) {
 ...
 ```
 
-The **Partitioner** process is only responsible for routing tweets received from the TweetSource to one of four Mappers. Partitioner is defined as a __choice__ process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function 
+The **Partitioner** process is only responsible for routing tweets received from the TweetSource to one of four Mappers. Partitioner is defined as a __choice__ process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function of the Partitioner:
+```js
+function partitionTweets(ins, outs, executor, config, cb) {
+    var tweet = ins[0].data[0];
+    var n = (crc.crc32(tweet.text)>>>0) % (outs.length);
+    outs[n].condition = "true"; // this tweet will be forwarded to n-th output port (mapper)
+    outs[n].data = [tweet];
+    cb(null, outs);
+}
+```
+
 
 ### Grep File ###
 [[wf-grepfile.png]]
