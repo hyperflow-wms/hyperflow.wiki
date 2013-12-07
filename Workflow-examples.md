@@ -2,11 +2,11 @@
 The following workflow works continuously and performs a Map/Reduce analysis of tweets about Krakow. 
 [[wf-mapreduce.png]]
 
-The first process of the workflow is a **source** process: it has no input signals, just regularly emits output signals -- recent tweets about Krakow retrieved via Twitter search API. To this end, the process is configured with attribute `firingInterval: 15000` which tells the engine to fire the process every 15 seconds. The process is actually defined as dataflow: 
+The first process of the workflow (**TweetSource**) is a **source** process: it has no input signals, just regularly emits output signals -- recent tweets about Krakow. To this end, the process is configured with attribute `firingInterval: 15000` which tells the engine to fire the process every 15 seconds. The process is actually defined as dataflow: 
 
 ```js
 {
-  "name": "TwitterSource",
+  "name": "TweetSource",
   "type": "dataflow",
   "function": "twitterSource",
   "firingInterval": 15000,
@@ -14,6 +14,21 @@ The first process of the workflow is a **source** process: it has no input signa
   "outs": [ 0 ]
 }
 ```
+Once fired, the function of the process, using the Twitter search API, retrieves all new tweets posted since the last firing. Next, the tweets are returned as an array of results which will be emitted by the engine as separate signals. In other words, the process can produce zero or more signals in ich firing. Let's have a look how this part is implemented in the task's function:
+
+```js
+...
+twit.get('/search/tweets', options, function(err, data, response) {
+  // ... code omitted //
+  data.statuses.forEach(function(t) {
+       outs[0].data.push(t);
+  });
+  cb(null, outs);
+}
+...
+```
+
+The **Partitioner** process is only responsible for routing tweets received from the TweetSource to one of four Mappers. Partitioner is defined as a __choice__ process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function 
 
 ### Grep File ###
 [[wf-grepfile.png]]
