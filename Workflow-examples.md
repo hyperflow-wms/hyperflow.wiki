@@ -63,3 +63,17 @@ In order to run it one needs Twitter API credentials configured in file ``twitte
 The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this exmple are: **control signals** and **sticky ports**.
 
 [[wf-grepfile.png]]
+
+**Control signals**, contrary to data signals, are __pure__, i.e. they do not have 'value', just occur or not. In HyperFlow, every signal with attribute ``control: true`` is considered a control signal. Control signals differ from data signals as follows:
+* they are not passed to the function of the process,
+* control signals with certain names have special influence on the behavior of most processes.
+Currently two types of control signals are distinguished: **next** and **done**; their semantics is as follows:
+1. ``next`` signal: 
+* if present on __input__, is required for the process to fire in addition to data signals;
+* if present on __output__, is emitted after every firing of the process.
+2. ``done`` signal:
+* if present on __input__, will cause the process to terminate (if the process is currently firing, it will be allowed to finish and emit output signals);
+* if present on __output__, is emitted after the process terminates.
+
+A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, succesive lines of the file will be produced only after **match** is ready to process them. 
+
