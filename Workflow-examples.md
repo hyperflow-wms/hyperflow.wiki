@@ -47,6 +47,18 @@ The **Mappers** parse tweets to retrieve keywords - URIs, user names, hash tags 
 
 Finally, the **Reducers** aggregate the pairs received from Mappers (in this case just count the number of keyword occurrences). Though not currently implemented, the Reducers could update the aggregated statistics in a database. 
 
+The full workflow can be found in the [[``workflows`` directory|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/workflows/Wf_MapReduce.json]]. Its functions are located under [[``functions/mapreduce``|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/functions/mapreduce/index.js]]
+
+In order to run it one needs Twitter API credentials configured in file ``twitter.conf.json``:
+```js
+{
+  "consumer_key": "...",
+  "consumer_secret": "...",
+  "access_token_key": "...",
+  "access_token_secret": "..."
+}
+```
+
 ### Grep File ###
 The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this exmple are: **control signals** and **sticky ports**.
 
