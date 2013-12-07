@@ -43,7 +43,7 @@ function partitionTweets(ins, outs, executor, config, cb) {
 }
 ```
 
-The **Mappers** parse tweets to retrieve keywords: URIs, user names, hash tags and words, and emits them as pairs are to the Reducers. Again, a Mapper is defined as a __choice__ process in order to partition the keywords among available schedulers. Similarly, the CRC checksum of the keyword is used for this purpose. 
+The **Mappers** parse tweets to retrieve keywords - URIs, user names, hash tags and words - and emit them as pairs `(keyword, count)` are to the Reducers. Again, a Mapper is defined as a __choice__ process in order to partition the keywords among available schedulers. Similarly, the CRC checksum of the keyword is used for this purpose. 
 
 Finally, the **Reducers** aggregate the pairs received from Reducers (in this case just count the number of occurrences of keywords). Though not currently implemented, the Reducers could update the aggregated statistics in a database. 
 
