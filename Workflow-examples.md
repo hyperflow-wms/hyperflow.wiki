@@ -67,6 +67,7 @@ The next workflow performs a 'grep' on a text file: it reads the file line by li
 **Control signals**, contrary to data signals, are __pure__, i.e. they do not have 'value', just occur or not. In HyperFlow, every signal with attribute ``control: true`` is considered a control signal. Control signals differ from data signals as follows:
 * they are not passed to the function of the process,
 * control signals with certain names have special influence on the behavior of most processes.
+
 Currently two types of control signals are distinguished: **next** and **done**; their semantics is as follows:
 1. ``next`` signal: 
 * if present on __input__, is required for the process to fire in addition to data signals;
