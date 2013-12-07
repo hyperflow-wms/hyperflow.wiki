@@ -1,5 +1,5 @@
-## Streaming Map/Reduce ##
+### Streaming Map/Reduce ###
 [[wf-mapreduce.png]]
 
-## Grep File ##
+### Grep File ###
 [[wf-grepfile.png]]
