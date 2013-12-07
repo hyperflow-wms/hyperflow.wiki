@@ -70,11 +70,16 @@ The next workflow performs a 'grep' on a text file: it reads the file line by li
 
 Currently two types of control signals are distinguished: **next** and **done**; their semantics is as follows:
    1. ``next`` signal: 
-* if present on __input__, is required for the process to fire in addition to data signals;
-* if present on __output__, is emitted after every firing of the process.
+* if present on __input__, it is required for the process to fire (even if all required data signals are ready);
+* if present on __output__, it is emitted after every firing of the process.
    1. ``done`` signal:
-* if present on __input__, will cause the process to terminate (if the process is currently firing, it will be allowed to finish and emit output signals);
-* if present on __output__, is emitted after the process terminates.
+* if present on __input__, it will cause the process to terminate right after the currently ongloing firing is finished; 
+* if present on __output__, it is emitted right before the process terminates.
 
 A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, succesive lines of the file will be produced only after **match** is ready to process them. 
 
+Every input signal of a task can be declared **sticky**. Note that it is an attribute of a task input port, not the signal itself. Signals arriving on sticky ports are processed in a different way than other signals: 
+* When a signal is consumed from a sticky port, it is not removed (it can be consumed again immediately);
+* When a signal arrives at a sticky port, it is not queued; instead, it replaces the current signal. 
+
+Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occassionaly). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
