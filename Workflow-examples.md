@@ -73,7 +73,7 @@ Currently two names of control signals are distinguished: **next** and **done**;
 * if present as __input__, it is required for the process to fire (even if all required data signals are ready);
 * if present as __output__, it is emitted after every firing of the process.
    1. ``done`` signal:
-* if present as __input__, it will cause the process to terminate right after the currently ongloing firing is finished; 
+* if present as __input__, it will cause the process to terminate right after the currently ongoing firing is finished; 
 * if present as __output__, it is emitted right before the process terminates.
 
 A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, succesive lines of the file will be produced only after **match** is ready to process them. 
