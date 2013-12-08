@@ -1,6 +1,6 @@
 HyperFlow provides a simple but powerful model of computation and execution engine for complex workflow applications. In HyperFlow, a workflow is defined as a set of **processes** performing well-defined **functions** and exchanging **signals**.
 
-A simple workflow which computes a sum of squares of three numbers is shown below. It is composed of two processes: the first one computes in parallel the squares, the second one waits for all outputs of the first process, computes the sum, and emits it as a result. Read more about available [[process types|Process-types]], and study other features of the HyperFlow model in [[additional workflow examples|Workflow examples]].
+A simple workflow which computes a sum of squares of three numbers is shown below. It is composed of two processes: the first one computes in parallel the squares, the second one waits for all outputs of the first process, computes the sum, and emits it as a result. Read more about available [[process types|Process-types]], and look at [[additional workflow examples|Workflow examples]] to learn more about the HyperFlow workflow model.
 
 [[wf-sqrsum.png]]
 
@@ -50,4 +50,28 @@ This workflow is expressed in a simple JSON format as follows.
   "ins": [ "arg1", "arg2", "arg3" ],
   "outs": [ "sum" ]
 }
+```
+
+The two functions used in the workflow are shown below. A function receives the input signals in the ``ins`` array, and the information about output signals in the ``outs`` array. The ``outs`` array should be filled with output data and returned via a callback ``cb``. 
+
+```js
+function add(ins, outs, executor, config, cb) {
+    var sum=0.0;
+    for (var i=0; i<ins.length; ++i) {
+        if ("value" in ins[i].data[0]) {
+            sum += parseFloat(ins[i].data[0].value);
+        }
+    }
+    outs[0].data = { "value": sum };
+    cb(null, outs);
+}
+
+function sqr(ins, outs, executor, config, cb) {
+    if (!("value" in ins[0].data[0])) {
+        outs[0].data = [ new Error("functions:sqr : no input value provided") ];
+    } else {
+        var v = parseFloat(ins[0].data[0].value);
+        outs[0].data[0] = { "value": v * v };
+    }
+    cb(null, outs);
 ```
