@@ -74,4 +74,5 @@ function sqr(ins, outs, executor, config, cb) {
         outs[0].data[0] = { "value": v * v };
     }
     cb(null, outs);
+}
 ```
