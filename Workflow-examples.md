@@ -32,7 +32,7 @@ twit.get('/search/tweets', options, function(err, data, response) {
 ...
 ```
 
-The **Partitioner** process is only responsible for routing tweets received from the TweetSource to one of four Mappers. Partitioner is defined as a __choice__ process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function of the Partitioner:
+The **Partitioner** process is only responsible for routing tweets received from the TweetSource to one of four Mappers. Partitioner is defined as a `choice` process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function of the Partitioner:
 ```js
 function partitionTweets(ins, outs, executor, config, cb) {
     var tweet = ins[0].data[0];
@@ -43,7 +43,7 @@ function partitionTweets(ins, outs, executor, config, cb) {
 }
 ```
 
-The **Mappers** parse tweets to retrieve keywords - URIs, user names, hash tags and words - and emit them as pairs `(keyword, count)` to the Reducers. Again, Mappers are defined as __choice__ processes in order to partition the keywords among available schedulers. Similarly, the CRC checksum of the keyword is used to determine to which Reducer a given pair should be sent.  
+The **Mappers** parse tweets to retrieve keywords - URIs, user names, hash tags and words - and emit them as pairs `(keyword, count)` to the Reducers. Again, Mappers are defined as `choice` processes in order to partition the keywords among available schedulers. Similarly, the CRC checksum of the keyword is used to determine to which Reducer a given pair should be sent.  
 
 Finally, the **Reducers** aggregate the pairs received from Mappers (in this case just count the number of keyword occurrences). Though not currently implemented, the Reducers could update the aggregated statistics in a database. 
 
