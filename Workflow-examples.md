@@ -6,7 +6,7 @@ The following workflow performs a streaming Map/Reduce analysis of tweets about 
 
 [[wf-mapreduce.png]]
 
-The first process of the workflow (**TweetSource**) is a **source** process: it has no input signals, just regularly emits output signals (recent tweets about Krakow). To this end, the process is configured with attribute `firingInterval: 15000` which tells the engine to fire the process every 15 seconds. The process is actually defined as ``dataflow``: 
+The first process of the workflow (`TweetSource`) is a **source** process: it has no input signals, just regularly emits output signals (recent tweets about Krakow). To this end, the process is configured with attribute `firingInterval: 15000` which tells the engine to fire the process every 15 seconds. The process is actually defined as ``dataflow``: 
 
 ```js
 {
@@ -32,7 +32,7 @@ twit.get('/search/tweets', options, function(err, data, response) {
 ...
 ```
 
-The **Partitioner** process is only responsible for routing tweets received from the TweetSource to one of four Mappers. Partitioner is defined as a `choice` process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function of the Partitioner:
+The `Partitioner` process is only responsible for routing tweets received from the `TweetSource` to one of four `Mappers`. `Partitioner` is defined as a `choice` process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function of the `Partitioner`:
 ```js
 function partitionTweets(ins, outs, executor, config, cb) {
     var tweet = ins[0].data[0];
@@ -43,13 +43,13 @@ function partitionTweets(ins, outs, executor, config, cb) {
 }
 ```
 
-The **Mappers** parse tweets to retrieve keywords - URIs, user names, hash tags and words - and emit them as pairs `(keyword, count)` to the Reducers. Again, Mappers are defined as `choice` processes in order to partition the keywords among available schedulers. Similarly, the CRC checksum of the keyword is used to determine to which Reducer a given pair should be sent.  
+The `Mappers` parse tweets to retrieve keywords - URIs, user names, hash tags and words - and emit them as pairs `(keyword, count)` to the `Reducers`. Again, `Mappers` are defined as `choice` processes in order to partition the keywords among available `Reducers`. Similarly, the CRC checksum of the keyword is used to determine to which `Reducer` a given pair should be sent.  
 
-Finally, the **Reducers** aggregate the pairs received from Mappers (in this case just count the number of keyword occurrences). Though not currently implemented, the Reducers could update the aggregated statistics in a database. 
+Finally, the `Reducers` aggregate the pairs received from `Mappers` (in this case just count the number of keyword occurrences). Though not currently implemented, the `Reducers` could update the aggregated statistics in a database. 
 
-The full workflow can be found in the [[``workflows`` directory|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/workflows/Wf_MapReduce.json]]. Its functions are located under [[``functions/mapreduce``|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/functions/mapreduce/index.js]]
+The full workflow can be found in the `[[workflows|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/workflows/Wf_MapReduce.json]]` directory. Its functions are located under `[[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/functions/mapreduce/index.js]]`
 
-In order to run it one needs Twitter API credentials configured in file ``twitter.conf.json``:
+In order to run it one needs Twitter API credentials configured in file `twitter.conf.json`:
 ```js
 {
   "consumer_key": "...",
