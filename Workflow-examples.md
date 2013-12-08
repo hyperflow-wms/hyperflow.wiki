@@ -6,7 +6,7 @@ The following workflow performs a streaming Map/Reduce analysis of tweets about 
 
 [[wf-mapreduce.png]]
 
-The first process of the workflow (**TweetSource**) is a **source** process: it has no input signals, just regularly emits output signals (recent tweets about Krakow). To this end, the process is configured with attribute `firingInterval: 15000` which tells the engine to fire the process every 15 seconds. The process is actually defined as dataflow: 
+The first process of the workflow (**TweetSource**) is a **source** process: it has no input signals, just regularly emits output signals (recent tweets about Krakow). To this end, the process is configured with attribute `firingInterval: 15000` which tells the engine to fire the process every 15 seconds. The process is actually defined as ``dataflow``: 
 
 ```js
 {
