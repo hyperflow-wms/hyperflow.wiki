@@ -62,7 +62,7 @@ function add(ins, outs, executor, config, cb) {
             sum += parseFloat(ins[i].data[0].value);
         }
     }
-    outs[0].data = { "value": sum };
+    outs[0].data = [ { "value": sum } ];
     cb(null, outs);
 }
 
@@ -71,7 +71,7 @@ function sqr(ins, outs, executor, config, cb) {
         outs[0].data = [ new Error("functions:sqr : no input value provided") ];
     } else {
         var v = parseFloat(ins[0].data[0].value);
-        outs[0].data[0] = { "value": v * v };
+        outs[0].data = [ { "value": v * v } ];
     }
     cb(null, outs);
 }
