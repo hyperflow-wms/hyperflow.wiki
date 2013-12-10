@@ -27,8 +27,8 @@
 1. Data Interaction - Environment to Workflow - Pull-Oriented
 1. Data Interaction - Environment to Workflow - Push-Oriented
 1. Data Interaction - Workflow to Environment - Pull-Oriented
-1. Data Transfer by Value - Incoming
-1. Data Transfer by Value - Outgoing
+1. Data Transfer by Value - Incoming. **Yes**: by receiving a signal with a data value. 
+1. Data Transfer by Value - Outgoing. **Yes**: by sending a signal with a data value.
 1. Data Transfer - Copy In/Copy Out
 1. Data Transfer by Reference - Unlocked. **Yes**: data references can be passed in signals instead of actual values. 
 1. Data Transfer by Reference - With Lock. **Yes, indirectly**. Support of a mutually accessible data store is considered a separate concern, out of scope of the workflow engine. However, functions can use an external store with a lock mechanism in which workflow processes can share data.
