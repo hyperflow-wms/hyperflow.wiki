@@ -118,8 +118,9 @@ This example shows a typical large-scale resource-intensive scientific workflow:
     } ],
     "data": [ {
         "name": "2mass-atlas-980529s-j0150174.fits"  // signals represent files and contain only file names 
-     // ... about 23k more signals
-    } ],
+    },
+    // ... about 23k more signals 
+    ],
     "ins": [ ... ],
     "outs": [ ... ]
 }
@@ -128,5 +129,5 @@ This example shows a typical large-scale resource-intensive scientific workflow:
 In the `workflow` directory there are examples of Montage workflows which only print the commands the would be executed. You can run them as follows:
 
 ```
-scripts/runwf.js -f workflows/Montage_10k.json -s
+node scripts/runwf.js -f workflows/Montage_10k.json -s
 ```
