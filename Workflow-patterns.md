@@ -31,7 +31,7 @@
 1. Data Transfer by Value - Outgoing
 1. Data Transfer - Copy In/Copy Out
 1. Data Transfer by Reference - Unlocked. **Yes**: data references can be passed in signals instead of actual values. 
-1. Data Transfer by Reference - With Lock. **Not applicable**. Mutually accessible data store is considered a separate concern, out of scope of the workflow engine. If such a store exists and offers lock mechanism, workflow processes can use it to share data.
+1. Data Transfer by Reference - With Lock. **Yes, indirectly.**. Mutually accessible data store is considered a separate concern, out of scope of the workflow engine. However, functions can an external store with a lock mechanism in which workflow processes share data.
 1. Data Transformation - Input. **Yes**: data can be transformed in the process function, before the actual processing. 
 1. Data Transformation - Output. **Yes**: data can be transformed in the process function, after the actual processing and right before invoking the callback.
 1. Task Precondition - Data Existence
