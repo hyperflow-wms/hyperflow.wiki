@@ -1,0 +1,91 @@
+##Evaluation of HyperFlow with respect to workflow pattern support (http://www.workflowpatterns.com/)##
+
+###Data patterns###
+1. Task Data
+1. Block Data
+1. Scope Data
+1. Multiple Instance Data
+1. Case Data
+1. Folder Data
+1. Workflow Data
+1. Environment Data
+1. Data Interaction - Task to Task
+1. Data Interaction - Block Task to Sub-Workflow Decomposition
+1. Data Interaction - Sub-Workflow Decomposition to Block Task
+1. Data Interaction - to Multiple Instance Task
+1. Data Interaction - from Multiple Instance Task
+1. Data Interaction - Case to Case
+1. Data Interaction - Task to Environment - Push-Oriented
+1. Data Interaction - Environment to Task - Pull-Oriented
+1. Data Interaction - Environment to Task - Push-Oriented
+1. Data Interaction - Task to Environment - Pull-Oriented
+1. Data Interaction - Case to Environment - Push-Oriented
+1. Data Interaction - Environment to Case - Pull-Oriented
+1. Data Interaction - Environment to Case - Push-Oriented
+1. Data Interaction - Case to Environment - Pull-Oriented
+1. Data Interaction - Workflow to Environment - Push-Oriented
+1. Data Interaction - Environment to Workflow - Pull-Oriented
+1. Data Interaction - Environment to Workflow - Push-Oriented
+1. Data Interaction - Workflow to Environment - Pull-Oriented
+1. Data Transfer by Value - Incoming
+1. Data Transfer by Value - Outgoing
+1. Data Transfer - Copy In/Copy Out
+1. Data Transfer by Reference - Unlocked
+1. Data Transfer by Reference - With Lock
+1. Data Transformation - Input
+1. Data Transformation - Output
+1. Task Precondition - Data Existence
+1. Task Precondition - Data Value
+1. Task Postcondition - Data Existence
+1. Task Postcondition - Data Value
+1. Event-based Task Trigger
+1. Data-based Task Trigger
+1. Data-based Routing
+
+
+
+###Control patterns###
+
+1. Sequence
+1. Parallel Split
+1. Synchronization
+1. Exclusive Choice
+1. Simple Merge
+1. Multi-Choice
+1. Structured Synchronizing Merge
+1. Multi-Merge
+1. Structured Discriminator
+1. Blocking Discriminator
+1. Cancelling Discriminator
+1. Structured Partial Join
+1. Blocking Partial Join
+1. Cancelling Partial Join
+1. Generalised AND-Join
+1. Local Synchronizing Merge
+1. General Synchronizing Merge
+1. Thread Merge
+1. Thread Split
+1. Multiple Instances without Synchronization
+1. Multiple Instances with a Priori Design-Time Knowledge
+1. Multiple Instances with a Priori Run-Time Knowledge
+1. Multiple Instances without a Priori Run-Time Knowledge
+1. Static Partial Join for Multiple Instances
+1. Cancelling Partial Join for Multiple Instances
+1. Dynamic Partial Join for Multiple Instances
+1. Deferred Choice
+1. Interleaved Parallel Routing
+1. Milestone
+1. Critical Section
+1. Interleaved Routing
+1. Cancel Task 
+1. Cancel Case
+1. Cancel Region
+1. Cancel Multiple Instance Activity
+1. Complete Multiple Instance Activity
+1. Arbitrary Cycles
+1. Structured Loop
+1. Recursion
+1. Implicit Termination
+1. Explicit Termination
+1. Transient Trigger
+1. Persistent Trigger
