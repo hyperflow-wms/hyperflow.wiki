@@ -126,7 +126,7 @@ This example shows a typical large-scale resource-intensive scientific workflow:
 }
 ```
 
-In the `workflow` directory there are examples of Montage workflows which only print the commands the would be executed. You can run them as follows:
+In the `workflows` directory there are examples of Montage workflows which only print the commands the would be executed. You can run them as follows:
 
 ```
 node scripts/runwf.js -f workflows/Montage_10k.json -s
