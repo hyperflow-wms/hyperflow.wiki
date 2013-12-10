@@ -97,9 +97,9 @@ This example shows a typical large-scale resource-intensive scientific workflow:
     "processes": [ {
         "name": "mProjectPP",
         "function": "amqp_command", // sends a task to the cloud via a message queue
-        "config": {
+        "config": { // config object is also passed to the function
            "executable": "mProjectPP",
-           "args": " ... "
+           "args": "-X -x 0.93860 2mass-atlas-980529s-j0150174.fits p2mass-atlas-980529s-j0150174.fits region_20090720_143653_22436.hdr"
         },
         "ins": [ 0, 3 ],
         "outs": [ 1, 2 ]
@@ -125,7 +125,7 @@ This example shows a typical large-scale resource-intensive scientific workflow:
 }
 ```
 
-In the `workflow` directory there are examples of Montage workflows which only print the commands the would be executed. You can run them with as follows:
+In the `workflow` directory there are examples of Montage workflows which only print the commands the would be executed. You can run them as follows:
 
 ```
 scripts/runwf.js -f workflows/Montage_10k.json -s
