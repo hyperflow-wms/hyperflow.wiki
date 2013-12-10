@@ -32,8 +32,8 @@
 1. Data Transfer - Copy In/Copy Out
 1. Data Transfer by Reference - Unlocked
 1. Data Transfer by Reference - With Lock
-1. Data Transformation - Input
-1. Data Transformation - Output
+1. Data Transformation - Input. **Yes**: data can be transformed in the process function, before the actual processing. 
+1. Data Transformation - Output. **Yes**: data can be transformed in the process function, after the actual processing and right before invoking the callback.
 1. Task Precondition - Data Existence
 1. Task Precondition - Data Value
 1. Task Postcondition - Data Existence
