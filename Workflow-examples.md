@@ -84,7 +84,7 @@ Every input signal of a process can be declared **sticky**. Note that it is an a
 
 Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occassionaly). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
 
-### Example 2: Montage ###
+### Example 3: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All tasks invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for a message about task completion. The tasks are picked up by workers deployed on cloud resources. 
 
 ```js
