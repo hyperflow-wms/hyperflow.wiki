@@ -62,4 +62,4 @@ A choice process behaves similarly to dataflow but in each firing it may emit on
 
 **Function**:
 * `ins` and `outs` arrays contain, respectively, all data inputs and information on all data outputs (`ins[0]` contains in1, `outs[0]` contains out1, etc.).
-* The function should set flag "condition": "true" in all elements of the outs array that should be emitted. 
+* The function should set flag `"condition": "true"` in all elements of the outs array that should be emitted. 
