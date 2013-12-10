@@ -1,4 +1,4 @@
-### Streaming Map/Reduce ###
+### Example 1: Streaming Map/Reduce ###
 The following workflow performs a streaming Map/Reduce analysis of tweets about Krakow. It demonstrates an important feature of the HyperFlow workflow model: operation as a continuous process network. Every process works according to the following cycle:
 * __Awaiting signals__. Signals received by a proces are queued on its input ports. 
 * __Invoking the function__ (firing). If a firing condition is fulfilled, i.e. the set of signals required for firing of the process has been received, these signals are consumed (removed from the queues) and the function of the process is invoked.
@@ -59,7 +59,7 @@ In order to run it one needs Twitter API credentials configured in file `twitter
 }
 ```
 
-### Grep File ###
+### Example 2: Grep File ###
 The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this exmple are: **control signals** and **sticky ports**.
 
 [[wf-grepfile.png]]
@@ -83,3 +83,51 @@ Every input signal of a process can be declared **sticky**. Note that it is an a
 * When a signal arrives at a sticky port, it is not queued; instead, it replaces the current signal. 
 
 Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occassionaly). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
+
+### Example 2: Montage ###
+This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All tasks invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for a message about task completion. The tasks are picked up by workers deployed on cloud resources. 
+
+```js
+{
+    "name": "Montage_10k",
+    "functions": [ {
+        "name": "amqp_command",
+        "module": "functions"
+    } ],
+    "processes": [ {
+        "name": "mProjectPP",
+        "function": "amqp_command", // sends a task to the cloud via a message queue
+        "config": {
+           "executable": "mProjectPP",
+           "args": " ... "
+        },
+        "ins": [ 0, 3 ],
+        "outs": [ 1, 2 ]
+    }, 
+     // ... about 10k more processes ...
+    {
+        "name": "mJPEG", // final workflow task: generation of the final image
+        "function": "command",
+        "executor": "syscommand",
+        "config": {
+           "executable": "mJPEG",
+           "args": "-ct 1 -gray shrunken_20090720_143653_22436.fits -1.5s 60s gaussian -out shrunken_20090720_143653_22436.jpg"
+        },
+        "ins": [ 22960 ],
+        "outs": [ 22961 ]
+    } ],
+    "data": [ {
+        "name": "2mass-atlas-980529s-j0150174.fits"  // signals represent files 
+    },                                               // and contain only file names 
+     // ... about 23k more signals
+    } ],
+    "ins": [ ... ],
+    "outs": [ ... ]
+}
+```
+
+In the `workflow` directory there are examples of Montage workflows which only print the commands the would be executed. You can run them with as follows:
+
+```
+scripts/runwf.js -f workflows/Montage_10k.json -s
+```
