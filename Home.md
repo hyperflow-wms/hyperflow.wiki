@@ -52,7 +52,7 @@ This workflow is expressed in a simple JSON format as follows.
 }
 ```
 
-The two functions used in the workflow are shown below. A function receives the input signals in the ``ins`` array, and the information about output signals in the ``outs`` array. The ``outs`` array should be filled with output data and returned via a callback ``cb``. 
+The two functions used in the workflow are shown below. A function receives the input signals in the ``ins`` array, and the information about output signals in the ``outs`` array. The ``outs`` array should be filled with output data and returned via a callback ``cb``. The engine will automatically convert returned values to signals and send them to their sinks. 
 
 ```js
 function add(ins, outs, executor, config, cb) {
