@@ -32,7 +32,7 @@ A foreach process waits for any of its data input signals, invokes its function 
 
 ### Splitter
 A splitter process consumes a single data input and emits a sequence of data outputs. The function associated with the splitter must behave in a special way: its successive invocations should return
-consecutive data outputs, and when there are no more data outputs left, the function should return null. A typical application for this pattern is the splitting of data into chunks. Note that a regular dataflow process can also be used for this: it would have to generate all the chunks in one step and produce an array of signals representing these chunks. Splitter is useful in particular in combination with the next input port, in which case it allows one to control the pace at which the chunks are produced.
+consecutive data outputs, and when there are no more data outputs left, the function should return `null`. A typical application for this pattern is the splitting of data into chunks. Note that a regular dataflow process can also be used for this: it would have to generate all the chunks in one step and produce an array of signals representing these chunks. Splitter is useful in particular in combination with the next input port, in which case it allows one to control the pace at which the chunks are produced.
 
 [[task-splitter.png]]
 
