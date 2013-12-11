@@ -49,6 +49,11 @@ Finally, the `Reducers` aggregate the pairs received from `Mappers` (in this cas
 
 The full workflow can be found in the `[[workflows|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/workflows/Wf_MapReduce.json]]` directory. Its functions are located under `[[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/functions/mapreduce/index.js]]`
 
+You can run this workflow with the following command:
+```
+node scripts/runwf.js -f workflows/Wf_MapReduce.json 
+```
+
 In order to run it one needs Twitter API credentials configured in file `twitter.conf.json`:
 ```js
 {
@@ -83,6 +88,19 @@ Every input signal of a process can be declared **sticky**. Note that it is an a
 * When a signal arrives at a sticky port, it is not queued; instead, it replaces the current signal. 
 
 Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occassionaly). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
+
+You can run this workflow with the following command:
+```
+node scripts/runwf.js -f workflows/Wf_grepfile_simple.json 
+```
+
+Note that the path to the input file is given as an initial instance of signal `fileName`:
+```js
+{
+  "name": "fileName",
+  "data": [ { "value": "workflows/grepfiles.hwf" } ]
+}
+```
 
 ### Example 3: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All processes invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for the notification of task completion. The tasks are picked up by Montage workers running on virtual machines deployed on cloud infrastructure. 
