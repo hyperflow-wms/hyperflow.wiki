@@ -18,10 +18,10 @@ This workflow is expressed in a simple JSON format as follows.
   } ],
   "processes": [ {         // processes of the workflow
     "name": "Sqr",
-    "type": "foreach",
+    "type": "foreach",     // process type determines its behavior
     "function": "sqr",
     "ins":  [ "arg1", "arg2", "arg3" ], // signals consumed by this process
-    "outs": [ "sqr1", "sqr2", "sqr3" ] // signals emitted by this process
+    "outs": [ "sqr1", "sqr2", "sqr3" ]  // signals emitted by this process
   }, {
     "name": "Add",
     "type": "dataflow",
