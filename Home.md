@@ -20,7 +20,7 @@ This workflow is expressed in a simple JSON format as follows.
     "name": "Sqr",
     "type": "foreach",     // process type determines its behavior
     "function": "sqr",
-    "ins":  [ "arg1", "arg2", "arg3" ], // signals consumed by this process
+    "ins":  [ "arg1", "arg2", "arg3" ], // signals consumed by this process (names or indexes of array signals are allowed)
     "outs": [ "sqr1", "sqr2", "sqr3" ]  // signals emitted by this process
   }, {
     "name": "Add",
