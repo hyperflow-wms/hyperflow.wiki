@@ -32,7 +32,7 @@ twit.get('/search/tweets', options, function(err, data, response) {
 ...
 ```
 
-The `Partitioner` process is only responsible for routing tweets received from the `TweetSource` to one of four `Mappers`. `Partitioner` is defined as a `choice` process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. Let's have a look at the function of the `Partitioner`:
+The `Partitioner` process is only responsible for routing tweets received from the `TweetSource` to one of four `Mappers`. `Partitioner` is defined as a `choice` process which copies its input signal to one of the outputs, selected on the basis of the CRC checksum of the tweet's text. This is implemented as follows:
 ```js
 function partitionTweets(ins, outs, executor, config, cb) {
     var tweet = ins[0].data[0];
