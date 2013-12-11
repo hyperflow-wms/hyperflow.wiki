@@ -5,7 +5,7 @@ This is the default process behavior: (i) wait for all data input signals; (ii) 
 
 **Inputs**:
 * Zero or more data inputs
-* In the case there are zero data inputs, there should be defined the ``firingInterval`` attribute which specifies (in milisecond) the interval rate at which the function of the process should be invoked.
+* In the case there are zero data inputs, there should be defined the ``firingInterval`` attribute which specifies (in miliseconds) the interval rate at which the function of the process should be invoked.
 
 **Outputs**:
 * At least one data output
