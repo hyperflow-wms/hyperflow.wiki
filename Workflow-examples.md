@@ -134,7 +134,7 @@ This example shows a typical large-scale resource-intensive scientific workflow:
         "ins": [ 22960 ],
         "outs": [ 22961 ]
     } ],
-    "data": [ {
+    "signals": [ {
         "name": "2mass-atlas-980529s-j0150174.fits"  // signals represent files and contain only file names 
     },
     // ... about 23k more signals 
