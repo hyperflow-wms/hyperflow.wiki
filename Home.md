@@ -55,7 +55,7 @@ This workflow is expressed in a simple JSON format as follows.
 The two functions used in the workflow are shown below. A function receives the input signals in the ``ins`` array, and the information about output signals in the ``outs`` array. The ``outs`` array should be filled with output data and returned via a callback ``cb``. The engine will automatically convert returned values to signals and send them to their sinks. 
 
 ```js
-function add(ins, outs, executor, config, cb) {
+function add(ins, outs, config, cb) {
     var sum=0.0;
     for (var i=0; i<ins.length; ++i) {
         if ("value" in ins[i].data[0]) {
@@ -66,7 +66,7 @@ function add(ins, outs, executor, config, cb) {
     cb(null, outs);
 }
 
-function sqr(ins, outs, executor, config, cb) {
+function sqr(ins, outs, config, cb) {
     if (!("value" in ins[0].data[0])) {
         outs[0].data = [ new Error("functions:sqr : no input value provided") ];
     } else {
