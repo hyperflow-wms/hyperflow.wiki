@@ -107,7 +107,7 @@ The following workflow creates an image gallery for all images in a given direct
 
 [[wf-appengine.png]]
 
-The first process of the workflow (``GetFileList``) searches a directory tree and generates a sequence of signals containing image paths. Next, for every such signal the following sequence of steps is performed:
+The first process of the workflow (``GetImageList``) searches a directory tree and generates a sequence of signals containing image paths. Next, for every such signal the following sequence of steps is performed:
 * the image is uploaded to the AppEngine Blobstore (``UploadImage``);
 * an Appengine task is created which gets the image from the Blobstore, creates its thumbnail and writes it back to the Blobstore (``ResizeImage``);
 * the image thumbnail is downloaded to a local disk (``DownloadImage``).
@@ -125,7 +125,7 @@ All images are **processed in parallel** which is achieved using the ``parlevel`
 ```
 Normally signals are processed synchronously by a process: they are consumed from input ports, the process invokes the function, waits for the function's callback, and **only then** it moves to processing the next set of signals. The ``parlevel`` parameter changes this behavior to asynchronous: the process does not wait for the callback, but immediately is ready for the next firing as long as there are signals ready on input ports. It means that **multiple firings of a process can happen in parallel**. How many firings are exactly allowed to run concurrently is specified by the value of ``parlevel`` parameter (``0`` means no limits, while ``1`` is equivalent to synchronous processing). 
 
-Using the terminology of [[workflow patterns|http://www.workflowpatterns.com]], ``parlevel`` enables the [[Thread split|http://www.workflowpatterns.com/patterns/control/new/wcp42.php]] pattern. The inverse counterpart pattern of Thread Split is [[Thread Merge|http://www.workflowpatterns.com/patterns/control/new/wcp41.php]]: while Thread Split allows one to split up the workflow into multiple parallel tasks, the job of Thread Merge is to wait for these tasks to finish before moving further. The workflow diagram illustrates how the Thread Merge pattern is implemented in HyperFlow using a choice process (``MergePaths``), and a counting signal (``pathCnt``) emitted by a process to itself. The purpose of the ``MergePaths`` process is to wait until all images has been processed, collect a list of generated thumbnails and, finally, pass them to the ``GenerateHTML`` process.
+Using the terminology of [[workflow patterns|http://www.workflowpatterns.com]], ``parlevel`` enables the [[Thread split|http://www.workflowpatterns.com/patterns/control/new/wcp42.php]] pattern. The inverse counterpart pattern of Thread Split is [[Thread Merge|http://www.workflowpatterns.com/patterns/control/new/wcp41.php]]: while Thread Split allows one to split up the workflow into multiple parallel tasks, the job of Thread Merge is to wait for these tasks to finish before moving further. The workflow diagram illustrates how the Thread Merge pattern is implemented in HyperFlow using a choice process (``MergePaths``), and a counting signal (``pathCnt``) emitted by a process to itself. The purpose of the ``MergePaths`` process is to wait until all images have been processed, collect a list of generated thumbnails and, finally, pass them to the ``GenerateHTML`` process.
 
 
 ### Example 4: Scientific workflow: Montage ###
