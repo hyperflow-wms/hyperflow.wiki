@@ -103,7 +103,7 @@ Note that the path to the input file is given as an initial instance of signal `
 ```
 
 ### Example 3: Batch processing using AppEngine ###
-[[wf-mapreduce.png]]
+[[wf-appengine.png]]
 
 ### Example 4: Scientific workflow: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All processes invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for the notification of task completion. The tasks are picked up by Montage workers running on virtual machines deployed on cloud infrastructure. 
