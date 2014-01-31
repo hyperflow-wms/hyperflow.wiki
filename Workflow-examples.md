@@ -103,7 +103,7 @@ Note that the path to the input file is given as an initial instance of signal `
 ```
 
 ### Example 3: Batch processing using AppEngine ###
-The following workflow creates an image gallery for all images in a given directory tree. To this end, first thumbnails of all images are generated, and then a simple HTML page is generated. In this typical example of batch processing of a collection of files, it is demonstrated how HyperFlow workflow tasks can be delegated to the cloud - Google AppEngine in this case. 
+The following workflow creates an image gallery for all images in a given directory tree. To this end, first thumbnails of all images are created, and then a simple HTML page is generated. This is a typical example of batch processing of a collection of files. In this case, the batch jobs are delegated to an external cloud - Google AppEngine. 
 
 [[wf-appengine.png]]
 
@@ -112,7 +112,7 @@ The first process of the workflow (``GetFileList``) searches a directory tree an
 * an Appengine task is created which gets the image from the Blobstore, creates its thumbnail and writes it back to the Blobstore (``ResizeImage``);
 * the image thumbnail is downloaded to a local disk (``DownloadImage``).
 
-All images are **processed in parallel** which is achieved using `the `parlevel`` parameter, for example:
+All images are **processed in parallel** which is achieved using the ``parlevel`` parameter, for example:
 ```js
 {
   "name": "UploadImage",
@@ -123,7 +123,9 @@ All images are **processed in parallel** which is achieved using `the `parlevel`
   "outs": [ "image_id" ]
 }
 ```
-Normally signals are processed synchronously by a process: they are consumed from input ports, the process invokes the function, waits for the function's callback, and only then it moves to processing the next set of signals. The ``parlevel`` parameter changes this behavior to asynchronous: the process does not wait for the callback, but immediately is ready for the next firing as long as there are signals ready on input ports. It means that **multiple firings of a process can happen in parallel**. How many firings are exactly allowed to run concurrently is specified by the value of ``parlevel`` parameter (``0`` means no limits, while ``1`` is equivalent to synchronous processing). 
+Normally signals are processed synchronously by a process: they are consumed from input ports, the process invokes the function, waits for the function's callback, and **only then** it moves to processing the next set of signals. The ``parlevel`` parameter changes this behavior to asynchronous: the process does not wait for the callback, but immediately is ready for the next firing as long as there are signals ready on input ports. It means that **multiple firings of a process can happen in parallel**. How many firings are exactly allowed to run concurrently is specified by the value of ``parlevel`` parameter (``0`` means no limits, while ``1`` is equivalent to synchronous processing). 
+
+Using the terminology of [[workflow patterns|http://www.workflowpatterns.com]], ``parlevel`` enables the [[Thread split|http://www.workflowpatterns.com/patterns/control/new/wcp42.php]] pattern. The counterpart pattern of Thread Split is [[Thread Merge|http://www.workflowpatterns.com/patterns/control/new/wcp41.php]]. While Thread Split allows one to split up the workflow into multiple parallel tasks, the job of Thread Merge is to wait for these tasks to finish before moving further. The workflow diagram illustrates how the Thread Merge pattern is implemented in HyperFlow using a choice process (``MergePaths``), and a counter signal (``pathCnt``) emitted by a process to itself. The purpose of the ``Merge Paths`` process is to wait until all images has been processed, collect a list of generated thumbnails and, finally, pass them to the ``GenerateHTML`` process.
 
 
 ### Example 4: Scientific workflow: Montage ###
