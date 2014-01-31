@@ -103,7 +103,14 @@ Note that the path to the input file is given as an initial instance of signal `
 ```
 
 ### Example 3: Batch processing using AppEngine ###
+The following workflow creates an image gallery for all images in a given directory tree. To this end, first thumbnails of all images are generated, and then a simple HTML page is generated. In this typical example of batch processing of a collection of files, it is demonstrated how HyperFlow workflow tasks can be delegated to the cloud, Google AppEngine in this case. 
+
 [[wf-appengine.png]]
+
+The first process of the workflow searches a directory tree and generates a sequence of signals containing image paths. Next, for every image the following sequence of steps is performed:
+* the image is uploaded to the AppEngine Blobstore (``UploadImage``);
+* an Appengine task is created which gets the image from the Blobstore, creates its thumbnail and writes it back to the Blobstore (``ResizeImage``);
+* the image thumbnail is downloaded to a local disk (``DownloadImage``).
 
 ### Example 4: Scientific workflow: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All processes invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for the notification of task completion. The tasks are picked up by Montage workers running on virtual machines deployed on cloud infrastructure. 
@@ -111,7 +118,7 @@ This example shows a typical large-scale resource-intensive scientific workflow:
 ```js
 {
     "name": "Montage_10k",
-    "functions": [ {
+    "functions": [ { 
         "name": "amqp_command",
         "module": "functions"
     } ],
