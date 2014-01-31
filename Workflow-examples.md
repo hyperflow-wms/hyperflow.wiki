@@ -81,13 +81,13 @@ Currently two names of control signals are distinguished: **next** and **done**;
 * if present as __input__, it will cause the process to terminate right after the currently ongoing firing is finished; 
 * if present as __output__, it is emitted right before the process terminates.
 
-A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, succesive lines of the file will be produced only after **match** is ready to process them. 
+A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, successive lines of the file will be produced only after **match** is ready to process them. 
 
 Every input signal of a process can be declared **sticky**. Note that it is an attribute of a process input port, not the signal itself. Signals arriving on sticky ports are processed in a different way than other signals: 
 * When a signal is consumed from a sticky port, it is not removed from the input port (it can be consumed again immediately);
 * When a signal arrives at a sticky port, it is not queued; instead, it replaces the current signal. 
 
-Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occassionaly). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
+Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occasionally). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
 
 You can run this workflow with the following command:
 ```
@@ -102,7 +102,9 @@ Note that the path to the input file is given as an initial instance of signal `
 }
 ```
 
-### Example 3: Montage ###
+### Example 3: Batch processing using AppEngine ###
+
+### Example 4: Scientific workflow: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All processes invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for the notification of task completion. The tasks are picked up by Montage workers running on virtual machines deployed on cloud infrastructure. 
 
 ```js
@@ -125,8 +127,7 @@ This example shows a typical large-scale resource-intensive scientific workflow:
      // ... about 10k more processes ...
     {
         "name": "mJPEG", // final workflow task: generation of the final image
-        "function": "command",
-        "executor": "syscommand",
+        "function": "amqp_command",
         "config": {
            "executable": "mJPEG",
            "args": "-ct 1 -gray shrunken_20090720_143653_22436.fits -1.5s 60s gaussian -out shrunken_20090720_143653_22436.jpg"
