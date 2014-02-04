@@ -47,7 +47,7 @@ The `Mappers` parse tweets to retrieve keywords - URIs, user names, hash tags an
 
 Finally, the `Reducers` aggregate the pairs received from `Mappers` (in this case just count the number of keyword occurrences). Though not currently implemented, the `Reducers` could update the aggregated statistics in a database. 
 
-The full workflow can be found in the [[workflows|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/workflows/Wf_MapReduce.json]] directory. Its functions are located under [[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/functions/mapreduce/index.js]]
+The full workflow can be found in the [[workflows|https://github.com/dice-cyfronet/hyperflow/blob/master/workflows/Wf_MapReduce.json]] directory. Its functions are located under [[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/master/functions/mapreduce/index.js]]
 
 You can run this workflow with the following command:
 ```
@@ -127,6 +127,7 @@ Normally signals are processed synchronously by a process: they are consumed fro
 
 Using the terminology of [[workflow patterns|http://www.workflowpatterns.com]], ``parlevel`` enables the [[Thread split|http://www.workflowpatterns.com/patterns/control/new/wcp42.php]] pattern. The inverse counterpart of Thread Split is the [[Thread Merge|http://www.workflowpatterns.com/patterns/control/new/wcp41.php]] pattern: while Thread Split allows one to split up the workflow into multiple parallel tasks, the job of Thread Merge is to wait for these tasks to finish before moving further. The Image Gallery workflow diagram illustrates how the Thread Merge pattern is implemented in HyperFlow using a choice process (``MergePaths``), and a counting signal (``pathCnt``) emitted by a process to itself. The purpose of the ``MergePaths`` process is to wait until all images have been processed, collect a list of generated thumbnails and, finally, pass them to the ``GenerateHTML`` process.
 
+The full workflow can be found in the [[workflows|https://github.com/dice-cyfronet/hyperflow/blob/master/workflows/Wf_appengine_gallery.json]] directory. Its functions are located under [[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/master/functions/appengine/index.js]]
 
 ### Example 4: Scientific workflow: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All processes invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for the notification of task completion. The tasks are picked up by Montage workers running on virtual machines deployed on cloud infrastructure. 
