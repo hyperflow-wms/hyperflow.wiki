@@ -50,7 +50,7 @@
 1. Parallel Split
 1. Synchronization
 1. Exclusive Choice
-1. Simple Merge
+1. Simple Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process (see Multi-Merge pattern below for illustration).
 1. Multi-Choice. **Yes**: the `choice` process type enables this pattern.
 1. Structured Synchronizing Merge
 1. Multi-Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process, as illustrated below.
