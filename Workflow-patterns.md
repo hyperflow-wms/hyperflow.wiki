@@ -40,7 +40,7 @@
 1. Task Postcondition - Data Value
 1. Event-based Task Trigger
 1. Data-based Task Trigger
-1. Data-based Routing
+1. Data-based Routing. **Yes**: this pattern can be implemented with a `choice` process whose function evaluates a condition based e.g. on input signals and sets the `condition` flag for output signals accordingly. Example: [[Streaming Map/Reduce workflow|Workflow-examples]]. 
 
 
 
@@ -51,16 +51,17 @@
 1. Synchronization
 1. Exclusive Choice
 1. Simple Merge
-1. Multi-Choice
+1. Multi-Choice. **Yes**: the `choice` process type enables this pattern.
 1. Structured Synchronizing Merge
-1. Multi-Merge
+1. Multi-Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process, as illustrated below.
+[[pattern-simple-multi-merge.png]]
 1. Structured Discriminator
 1. Blocking Discriminator
 1. Cancelling Discriminator
 1. Structured Partial Join
 1. Blocking Partial Join
 1. Cancelling Partial Join
-1. Generalised AND-Join
+1. Generalised AND-Join. **Yes**: Dataflow process type naturally fulfills this pattern owing to the mechanism of queuing signals built into the HyperFlow model of computation. 
 1. Local Synchronizing Merge
 1. General Synchronizing Merge
 1. Thread Merge

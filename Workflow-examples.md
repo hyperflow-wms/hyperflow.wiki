@@ -47,7 +47,7 @@ The `Mappers` parse tweets to retrieve keywords - URIs, user names, hash tags an
 
 Finally, the `Reducers` aggregate the pairs received from `Mappers` (in this case just count the number of keyword occurrences). Though not currently implemented, the `Reducers` could update the aggregated statistics in a database. 
 
-The full workflow can be found in the `[[workflows|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/workflows/Wf_MapReduce.json]]` directory. Its functions are located under `[[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/continuous_tasks/functions/mapreduce/index.js]]`
+The full workflow can be found in the [[workflows|https://github.com/dice-cyfronet/hyperflow/blob/master/workflows/Wf_MapReduce.json]] directory. Its functions are located under [[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/master/functions/mapreduce/index.js]]
 
 You can run this workflow with the following command:
 ```
@@ -65,7 +65,7 @@ In order to run it one needs Twitter API credentials configured in file `twitter
 ```
 
 ### Example 2: Grep File ###
-The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this exmple are: **control signals** and **sticky ports**.
+The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this example are: **control signals** and **sticky ports**.
 
 [[wf-grepfile.png]]
 
@@ -103,7 +103,31 @@ Note that the path to the input file is given as an initial instance of signal `
 ```
 
 ### Example 3: Batch processing using AppEngine ###
+The following workflow creates an image gallery for all images in a given directory tree. To this end, first thumbnails of all images are created, and then a simple HTML page is generated. This is a typical example of batch processing of a collection of files. In this case, the batch jobs are delegated to an external cloud - Google AppEngine. 
+
 [[wf-appengine.png]]
+
+The first process of the workflow (``GetImageList``) searches a directory tree and generates a sequence of signals containing image paths. Next, for every such signal the following sequence of steps is performed:
+* the image is uploaded to the AppEngine Blobstore (``UploadImage``);
+* an Appengine task is created which gets the image from the Blobstore, creates its thumbnail and writes it back to the Blobstore (``ResizeImage``);
+* the image thumbnail is downloaded to a local disk (``DownloadImage``).
+
+All images are **processed in parallel** which is achieved using the ``parlevel`` parameter, for example:
+```js
+{
+  "name": "UploadImage",
+  "type": "dataflow",
+  "function": "uploadImage",
+  "parlevel": 0,
+  "ins": [ "image_path" ],
+  "outs": [ "image_id" ]
+}
+```
+Normally signals are processed synchronously by a process: they are consumed from input ports, the process invokes the function, waits for the function's callback, emits the output signals, and **only then** it moves to processing the next set of input signals. The ``parlevel`` parameter changes this behavior to asynchronous: the process does not wait for the callback, but immediately is ready for the next firing as long as there are required signals waiting on input ports. In this way **multiple firings of a process can happen in parallel**. How many firings are exactly allowed to run concurrently is specified by the value of the ``parlevel`` parameter (``0`` means no limits, while ``1`` is equivalent to synchronous processing). 
+
+Using the terminology of [[workflow patterns|http://www.workflowpatterns.com]], ``parlevel`` enables the [[Thread split|http://www.workflowpatterns.com/patterns/control/new/wcp42.php]] pattern. The inverse counterpart of Thread Split is the [[Thread Merge|http://www.workflowpatterns.com/patterns/control/new/wcp41.php]] pattern: while Thread Split allows one to split up the workflow into multiple parallel tasks, the job of Thread Merge is to wait for these tasks to finish before moving further. The Image Gallery workflow diagram illustrates how the Thread Merge pattern is implemented in HyperFlow using a choice process (``MergePaths``), and a counting signal (``pathCnt``) emitted by a process to itself. The purpose of the ``MergePaths`` process is to wait until all images have been processed, collect a list of generated thumbnails and, finally, pass them to the ``GenerateHTML`` process.
+
+The full workflow can be found in the [[workflows|https://github.com/dice-cyfronet/hyperflow/blob/master/workflows/Wf_appengine_gallery.json]] directory. Its functions are located under [[functions/appengine|https://github.com/dice-cyfronet/hyperflow/blob/master/functions/appengine/index.js]]. Running the workflow requires deployment of an AppEngine applications (instructions to be posted soon). 
 
 ### Example 4: Scientific workflow: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All processes invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for the notification of task completion. The tasks are picked up by Montage workers running on virtual machines deployed on cloud infrastructure. 
@@ -111,7 +135,7 @@ This example shows a typical large-scale resource-intensive scientific workflow:
 ```js
 {
     "name": "Montage_10k",
-    "functions": [ {
+    "functions": [ { 
         "name": "amqp_command",
         "module": "functions"
     } ],
