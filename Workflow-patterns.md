@@ -60,7 +60,7 @@
 1. Structured Partial Join
 1. Blocking Partial Join
 1. Cancelling Partial Join
-1. Generalised AND-Join
+1. Generalised AND-Join. **Yes**: Dataflow process type naturally fulfills this pattern owing to the mechanism of queuing signals built into the HyperFlow model of computation. 
 1. Local Synchronizing Merge
 1. General Synchronizing Merge
 1. Thread Merge
