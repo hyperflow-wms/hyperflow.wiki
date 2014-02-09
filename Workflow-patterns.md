@@ -40,7 +40,7 @@
 1. Task Postcondition - Data Value
 1. Event-based Task Trigger
 1. Data-based Task Trigger
-1. Data-based Routing. **Yes**: this pattern can be implemented with a choice process whose function evaluates a condition based e.g. on input signals. Example: [[Streaming Map/Reduce workflow|Workflow-examples]]. 
+1. Data-based Routing. **Yes**: this pattern can be implemented with a choice process whose function evaluates a condition based e.g. on input signals and sets the `condition` flag for output signals accordingly. Example: [[Streaming Map/Reduce workflow|Workflow-examples]]. 
 
 
 
