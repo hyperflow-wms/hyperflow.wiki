@@ -63,9 +63,11 @@
 1. Cancelling Partial Join
 1. Generalised AND-Join. **Yes**: Dataflow process type naturally fulfills this pattern owing to the mechanism of queuing signals built into the HyperFlow model of computation. 
 1. Local Synchronizing Merge
-1. General Synchronizing Merge
-1. Thread Merge
-1. Thread Split
+1. General Synchronizing Merge. **Not supported**
+1. Thread Merge. **Yes**: this pattern can be implemented using a `choice` process, as in the AppEngine image gallery workflow where we need to wait for all image processing 'threads' to finish before we can generate the HTML file. To this end, the `MergePaths` process gets a count of items to be collected
+(`pathCnt`) and for every `thumbPath` received, it adds it to a collection, decreases the value of the `pathCnt` emits it to itself. When `pathCnt` reaches 0, the process emits the other signal (`thumbPathList`) signal, concluding the merge.
+
+1. Thread Split. **Yes**: the `parlevel` property of a process enables this pattern, as in the AppEngine image gallery workflow.
 1. Multiple Instances without Synchronization
 1. Multiple Instances with a Priori Design-Time Knowledge
 1. Multiple Instances with a Priori Run-Time Knowledge
