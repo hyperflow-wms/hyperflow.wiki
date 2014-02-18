@@ -85,10 +85,12 @@ D, [2014-02-18T17:29:17.082622 #26656] DEBUG -- : Publishing event executor.read
   ```
   
 * Convert workflow DAX do JSON:
+
   ```bash
   nodejs ~/hyperflow/scripts/dax_convert_amqp.js 0.25/workdir/dag.xml > 0.25/workdir/dag.json
   ```
 * Set data path
+
   Edit `~/hyperflow/functions/amqpCommand.config.js` to look like this
 
   ```javascript
@@ -112,3 +114,5 @@ D, [2014-02-18T17:29:17.082622 #26656] DEBUG -- : Publishing event executor.read
   ```bash
   nodejs ~/hyperflow/scripts/runwf.js -f  ~/data/0.25/workdir/dag.json -s
   ```
+
+* After minute or two `~/data/0.25/input/shrunken_*.jpg` should be created. Note that Hyperflow won't quit after the workflow is finished its work.
