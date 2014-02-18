@@ -21,6 +21,14 @@ This tutorial is based on Ubuntu 14.04 preview release. Here we will assume that
 * Git
   * `sudo apt-get install git`
 
+### Install Mongage binaries
+
+```bash
+curl -O http://pegasus.isi.edu/montage/Montage_v3.3_patched_4.tar.gz
+ar zxvf Montage_v3.3_patched_4.tar.gz
+cd Montage_v3.3_patched_4
+make
+```
 
 
 ### Install Hyperflow
@@ -66,17 +74,7 @@ I, [2014-02-18T17:29:17.079106 #26656]  INFO -- : Connected to AMQP broker...
 D, [2014-02-18T17:29:17.082622 #26656] DEBUG -- : Publishing event executor.ready
 ```
 
-### Montage workflow
-
-* Install Montage binaries
-  ```bash
-  curl -O http://pegasus.isi.edu/montage/Montage_v3.3_patched_4.tar.gz
-  tar zxvf Montage_v3.3_patched_4.tar.gz
-  cd Montage_v3.3_patched_4
-  make
-  export PATH=$PATH:`pwd`/bin
-  cd ..
-  ```
+### Running Montage workflow
 
 * Download example data
   ```bash
@@ -103,6 +101,14 @@ D, [2014-02-18T17:29:17.082622 #26656] DEBUG -- : Publishing event executor.read
       "workdir": "/home/vagrant/data/0.25/input", // Remember to adjust path here
   }
   ```
-  
+
+* Start executor
+  ```bash
+  export PATH=$PATH:~/Montage_v3.3_patched_4/bin  
+  hyperflow-amqp-executor executor_config.yml
+  ```
+
 * Run the workflow!
-  `nodejs ~/hyperflow/scripts/runwf.js -f  ~/data/0.25/workdir/dag.json -s`
+  ```bash
+  nodejs ~/hyperflow/scripts/runwf.js -f  ~/data/0.25/workdir/dag.json -s
+  ```
