@@ -175,3 +175,4 @@ In the `workflows` directory there are examples of Montage workflows which only 
 ```
 node scripts/runwf.js -f workflows/Montage_10k.json -s
 ```
+In order to run the Montage workflow in the cloud using the AMQP executor, read this [[tutorial|https://github.com/dice-cyfronet/hyperflow/wiki/TutorialAMQP]].
