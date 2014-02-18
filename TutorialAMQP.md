@@ -2,7 +2,7 @@
 
 ## Installation
 
-This tutorial is based on Ubuntu 14.04 preview release. Here we will assume that everything is installed on one node. 
+This tutorial is based on Ubuntu 14.04 preview release. Here we will assume that everything is installed on one node. All paths will be relative to `$HOME`.
 
 ### Prerequisites
 
@@ -25,7 +25,7 @@ This tutorial is based on Ubuntu 14.04 preview release. Here we will assume that
 
 ```bash
 curl -O http://pegasus.isi.edu/montage/Montage_v3.3_patched_4.tar.gz
-ar zxvf Montage_v3.3_patched_4.tar.gz
+tar zxvf Montage_v3.3_patched_4.tar.gz
 cd Montage_v3.3_patched_4
 make
 ```
