@@ -22,10 +22,14 @@ A foreach process waits for any of its data input signals, invokes its function 
 **Inputs**:
 * At least one data input
 * Data inputs must be assigned to the first N ports
+* Optional "next" signal
+* Optional "done" signal
 
 **Outputs**:
 * Exactly the same number of data outputs as data inputs
 * Data outputs must be assigned to the first N ports
+* Optional "next" signal
+* Optional "done" signal
 
 **Function**:
 * `ins` and `outs` arrays contain exactly one element: the currently processed data input and corresponding data output.
@@ -37,14 +41,14 @@ consecutive data outputs, and when there are no more data outputs left, the func
 [[task-splitter.png]]
 
 **Inputs**:
-* Exactly ONE data port (data to be splitted); it MUST be the first input port
-* Must have control NEXT port (triggers emission of the next chunk)
-* May have control DONE port (commands the process to finish execution immediately after processing of the current chunk is finished)
+* Exactly ONE data input (data to be splitted); it MUST be the first input in the list
+* Mandatory "next" signal (triggers emission of the next chunk)
+* Optional "done" signal
 
 **Outputs**:
 * Must have exactly ONE data port (emits consecutive chunks of input); it must be the first output port
-* May have control NEXT port (emitted after a chunk is emitted to the data port)
-* Must have control DONE port (emitted when there no more chunks)
+* Optional "next" signal (emitted after a chunk is emitted to the data port)
+* Optional "done" signal
 
 **Function**:
 * `ins` and `outs` always contain the single input and the single output data element of the task. 
@@ -55,11 +59,45 @@ consecutive data outputs, and when there are no more data outputs left, the func
 A choice process behaves similarly to dataflow but in each firing it may emit only some or none of its output signals. To this end, the function of the choice task must explicitly set a flag to denote which of the outputs should be emitted. This behavior is very useful for such patterns as conditional execution, data filtering or data routing
 
 **Inputs**:
-* At least one data input
+* Zero or more data inputs
+* Optional "next" signal
+* Optional "done" signal
 
 **Outputs**:
-* At least one data output
+* Zero or more data outputs
+* Optional "next" signal
+* Optional "done" signal
 
 **Function**:
 * `ins` and `outs` arrays contain, respectively, all data inputs and information on all data outputs (`ins[0]` contains in1, `outs[0]` contains out1, etc.).
 * The function should set flag `"condition": "true"` in all elements of the outs array that should be emitted. 
+
+### Join
+A `join` process joins/merges parallel branches of execution represented by its input signals. The behavior of a `join` process is governed by two parameters:
+* `Nb` ('active branches count'): how many input branches out of total `N` (`Nb <= N`) are active?
+* `Nj` ('join count'): how many branches to wait for before firing? (`Nj <= Nb`)
+
+For example, if `N=4`, `Nb=3` and `Nj=1`, the join process will work according to the following steps: 
+* wait for one (`Nj`) signal on any input, and fire (invoke the function).
+* wait for the signals on the two remaining active branches (`Nb` total), and discard these signals.
+* 'reset', i.e. go back to waiting for input signals.
+
+The `join` process allows to implement various workflow patterns (http://www.workflowpatterns.com):
+* Structured discriminator
+* Blocking discriminator
+* Structured partial join
+* Blocking partial join
+* Local synchronizing merge
+
+**Inputs**:
+* One or more data inputs
+* Optional "next" signal
+* Optional "done" signal
+
+**Outputs**:
+* Zero or more data outputs
+* Optional "next" signal
+* Optional "done" signal
+
+**Function**:
+* In a given firing, the function is passed only `Nj` signals (ones that arrived first). Consequently, the signals should be recognized in the function by their name, not by index, as it is not known which `Nj` (out of `Nb`) signals actually caused the firing.
