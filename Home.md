@@ -58,21 +58,15 @@ The two functions used in the workflow are shown below. A function receives the 
 function add(ins, outs, config, cb) {
     var sum=0.0;
     for (var i=0; i<ins.length; ++i) {
-        if ("value" in ins[i].data[0]) {
-            sum += parseFloat(ins[i].data[0].value);
-        }
+       sum += parseFloat(ins[i].data[0].value);
     }
-    outs[0].data = [ { "value": sum } ];
+    outs[0].data = [ { "value": sum } ];  // creating a signal instance
     cb(null, outs);
 }
 
 function sqr(ins, outs, config, cb) {
-    if (!("value" in ins[0].data[0])) {
-        outs[0].data = [ new Error("functions:sqr : no input value provided") ];
-    } else {
-        var v = parseFloat(ins[0].data[0].value);
-        outs[0].data = [ { "value": v * v } ];
-    }
+    var v = parseFloat(ins[0].data[0].value);
+    outs[0].data = [ { "value": v * v } ];
     cb(null, outs);
 }
 ```
