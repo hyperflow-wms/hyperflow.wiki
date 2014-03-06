@@ -82,7 +82,7 @@ For example, if `N=4`, `Nb=3` and `Nj=1`, the join process will work according t
 * wait for the signals on the two remaining active branches (`Nb` total), and discard these signals.
 * 'reset', i.e. go back to waiting for input signals.
 
-The `join` process allows to implement various workflow patterns ([[http://www.workflowpatterns.com]]):
+The `join` process enables the implementation of various workflow control patterns ([[http://www.workflowpatterns.com]]):
 * Structured discriminator
 * Blocking discriminator
 * Structured partial join
