@@ -56,10 +56,11 @@
 1. Multi-Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process, as illustrated below.
 [[pattern-simple-multi-merge.png]]
 1. Structured Discriminator. **Yes**: the `join` process with parameters `Nj=1, Nb=# of inputs` enables this pattern. 
-1. Blocking Discriminator. **Yes**: as structured discriminator, combined with a `next` signal emitted by the `join` process after reset. 
+1. Blocking Discriminator. **Yes**: as structured discriminator, combined with a `next` signal emitted by the `join` process after reset (see Blocking Partial Join for illustration).
 1. Cancelling Discriminator. **No**: cancelling of tasks (firings) is not supported at the moment.
 1. Structured Partial Join. **Yes**: the `join` process fulfills this pattern with its parameters `Nj` - number of branches to join, `Nb` - number of active branches. 
-1. Blocking Partial Join. **Yes**: as Structured Partial Join, combined with a `next` signal emitted by the `join` process after reset. 
+1. Blocking Partial Join. **Yes**: as Structured Partial Join, combined with a `next` signal emitted by the `join` process after reset, as illustrated in the figure below.
+[[pattern-blocking-bj.png]]
 1. Cancelling Partial Join. **No**: cancelling of tasks (firings) is not supported at the moment.
 1. Generalised AND-Join. **Yes**: Dataflow process type naturally fulfills this pattern owing to the mechanism of queuing signals built into the HyperFlow model of computation. 
 1. Local Synchronizing Merge. **Yes**: this pattern is made possible by the `choice` and `join` connected with the `merge` control signal. This signal sets the `Nb` and `Nj` parameters of `join` to the number of branches enable by `choice` in a given firing. This is illustrated in the figure below. 
