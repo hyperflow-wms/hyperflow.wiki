@@ -8,7 +8,7 @@
 1. Exclusive Choice. **Yes**: this pattern is enabled by a `choice` process whose function evaluates the condition and sets the `condition` flag for one of the output signals. 
 1. Simple Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process (multiple-sources-single-sink, see Multi-Merge pattern below for illustration).
 1. Multi-Choice. **Yes**: the `choice` process type enables this pattern.
-1. Structured Synchronizing Merge. **Yes**: this pattern is made possible by the `choice` and `join` processes connected with the `merge` control signal. This signal sets the `Nb` and `Nj` parameters of `join` to the number of branches enable by `choice` in a given firing. This is illustrated in the figure below. 
+1. Structured Synchronizing Merge. **Yes**: this pattern is made possible by the `choice` and `join` processes connected with the `merge` control signal. This signal sets the `Nb` and `Nj` parameters of `join` to the number of branches enabled by `choice` in a given firing. This is illustrated in the figure below. 
 [[pattern-merge.png]]
 1. Multi-Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process, as illustrated below.
 [[pattern-simple-multi-merge.png]]
