@@ -51,11 +51,11 @@
 1. Persistent Trigger
 
 ###Data patterns###
-1. Task Data
-1. Block Data
+1. Task Data. **Yes**: all variables defined inside the function of a process (implemented in JavaScript) are only visible by a given process. 
+1. Block Data. 
 1. Scope Data
-1. Multiple Instance Data
-1. Case Data
+1. Multiple Instance Data. **Yes**: all variables defined inside the function of a process (implemented in JavaScript) are private to a given firing of a process. 
+1. Case Data. **Yes, partially**: case data can be achieved by defining variables shared by all process functions of a given workflow. However, the recommended way of exchanging data is through signals. 
 1. Folder Data
 1. Workflow Data
 1. Environment Data
