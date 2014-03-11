@@ -1,53 +1,9 @@
 ##Evaluation of HyperFlow with respect to workflow pattern support (http://www.workflowpatterns.com)##
 
-###Data patterns###
-1. Task Data
-1. Block Data
-1. Scope Data
-1. Multiple Instance Data
-1. Case Data
-1. Folder Data
-1. Workflow Data
-1. Environment Data
-1. Data Interaction - Task to Task
-1. Data Interaction - Block Task to Sub-Workflow Decomposition
-1. Data Interaction - Sub-Workflow Decomposition to Block Task
-1. Data Interaction - to Multiple Instance Task
-1. Data Interaction - from Multiple Instance Task
-1. Data Interaction - Case to Case
-1. Data Interaction - Task to Environment - Push-Oriented
-1. Data Interaction - Environment to Task - Pull-Oriented
-1. Data Interaction - Environment to Task - Push-Oriented
-1. Data Interaction - Task to Environment - Pull-Oriented
-1. Data Interaction - Case to Environment - Push-Oriented
-1. Data Interaction - Environment to Case - Pull-Oriented
-1. Data Interaction - Environment to Case - Push-Oriented
-1. Data Interaction - Case to Environment - Pull-Oriented
-1. Data Interaction - Workflow to Environment - Push-Oriented
-1. Data Interaction - Environment to Workflow - Pull-Oriented
-1. Data Interaction - Environment to Workflow - Push-Oriented
-1. Data Interaction - Workflow to Environment - Pull-Oriented
-1. Data Transfer by Value - Incoming. **Yes**: by receiving a signal with a data value. 
-1. Data Transfer by Value - Outgoing. **Yes**: by sending a signal with a data value.
-1. Data Transfer - Copy In/Copy Out
-1. Data Transfer by Reference - Unlocked. **Yes**: data references can be passed in signals instead of actual values. 
-1. Data Transfer by Reference - With Lock. **Yes, indirectly**. Support of a mutually accessible data store is considered a separate concern, out of scope of the workflow engine. However, functions can use an external store with a lock mechanism in which workflow processes can share data.
-1. Data Transformation - Input. **Yes**: data can be transformed in the process function, before the actual processing. 
-1. Data Transformation - Output. **Yes**: data can be transformed in the process function, after the actual processing and right before invoking the callback.
-1. Task Precondition - Data Existence
-1. Task Precondition - Data Value
-1. Task Postcondition - Data Existence
-1. Task Postcondition - Data Value
-1. Event-based Task Trigger
-1. Data-based Task Trigger
-1. Data-based Routing. **Yes**: this pattern can be implemented with a `choice` process whose function evaluates a condition based e.g. on input signals and sets the `condition` flag for output signals accordingly. Example: [[Streaming Map/Reduce workflow|Workflow-examples]]. 
-
-
-
 ###Control patterns###
 
 1. Sequence. **Yes**: a signal exchanged between two processes automatically establishes a sequence. 
-1. Parallel Split. **Yes**: several output ports of a process connected to multiple other processes automatically split the execution into parallel branches.
+1. Parallel Split. **Yes**: for example, a `dataflow` process with multiple outputs connected to different processes automatically splits the execution into parallel branches.
 1. Synchronization. **Yes**: a `dataflow` process synchronizes all branches of execution associated with its input ports. 
 1. Exclusive Choice. **Yes**: this pattern is enabled by a `choice` process whose function evaluates the condition and sets the `condition` flag for one of the output signals. 
 1. Simple Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process (see Multi-Merge pattern below for illustration).
@@ -93,3 +49,45 @@
 1. Explicit Termination
 1. Transient Trigger
 1. Persistent Trigger
+
+###Data patterns###
+1. Task Data
+1. Block Data
+1. Scope Data
+1. Multiple Instance Data
+1. Case Data
+1. Folder Data
+1. Workflow Data
+1. Environment Data
+1. Data Interaction - Task to Task
+1. Data Interaction - Block Task to Sub-Workflow Decomposition
+1. Data Interaction - Sub-Workflow Decomposition to Block Task
+1. Data Interaction - to Multiple Instance Task
+1. Data Interaction - from Multiple Instance Task
+1. Data Interaction - Case to Case
+1. Data Interaction - Task to Environment - Push-Oriented
+1. Data Interaction - Environment to Task - Pull-Oriented
+1. Data Interaction - Environment to Task - Push-Oriented
+1. Data Interaction - Task to Environment - Pull-Oriented
+1. Data Interaction - Case to Environment - Push-Oriented
+1. Data Interaction - Environment to Case - Pull-Oriented
+1. Data Interaction - Environment to Case - Push-Oriented
+1. Data Interaction - Case to Environment - Pull-Oriented
+1. Data Interaction - Workflow to Environment - Push-Oriented
+1. Data Interaction - Environment to Workflow - Pull-Oriented
+1. Data Interaction - Environment to Workflow - Push-Oriented
+1. Data Interaction - Workflow to Environment - Pull-Oriented
+1. Data Transfer by Value - Incoming. **Yes**: by receiving a signal with a data value. 
+1. Data Transfer by Value - Outgoing. **Yes**: by sending a signal with a data value.
+1. Data Transfer - Copy In/Copy Out
+1. Data Transfer by Reference - Unlocked. **Yes**: data references can be passed in signals instead of actual values. 
+1. Data Transfer by Reference - With Lock. **Yes, indirectly**. Support of a mutually accessible data store is considered a separate concern, out of scope of the workflow engine. However, functions can use an external store with a lock mechanism in which workflow processes can share data.
+1. Data Transformation - Input. **Yes**: data can be transformed in the process function, before the actual processing. 
+1. Data Transformation - Output. **Yes**: data can be transformed in the process function, after the actual processing and right before invoking the callback.
+1. Task Precondition - Data Existence
+1. Task Precondition - Data Value
+1. Task Postcondition - Data Existence
+1. Task Postcondition - Data Value
+1. Event-based Task Trigger
+1. Data-based Task Trigger
+1. Data-based Routing. **Yes**: this pattern can be implemented with a `choice` process whose function evaluates a condition based e.g. on input signals and sets the `condition` flag for output signals accordingly. Example: [[Streaming Map/Reduce workflow|Workflow-examples]]. 
