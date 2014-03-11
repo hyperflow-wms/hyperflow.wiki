@@ -1,4 +1,4 @@
-##Evaluation of HyperFlow with respect to workflow pattern support (http://www.workflowpatterns.com/)##
+##Evaluation of HyperFlow with respect to workflow pattern support (http://www.workflowpatterns.com)##
 
 ###Data patterns###
 1. Task Data
@@ -46,26 +46,28 @@
 
 ###Control patterns###
 
-1. Sequence
-1. Parallel Split
-1. Synchronization
-1. Exclusive Choice
-1. Simple Merge
+1. Sequence. **Yes**: a signal exchanged between two processes automatically establishes a sequence. 
+1. Parallel Split. **Yes**: several output ports of a process connected to multiple other processes automatically split the execution into parallel branches.
+1. Synchronization. **Yes**: a `dataflow` process synchronizes all branches of execution associated with its input ports. 
+1. Exclusive Choice. **Yes**: this pattern is enabled by a `choice` process whose function evaluates the condition and sets the `condition` flag for one of the output signals. 
+1. Simple Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process (see Multi-Merge pattern below for illustration).
 1. Multi-Choice. **Yes**: the `choice` process type enables this pattern.
 1. Structured Synchronizing Merge
 1. Multi-Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process, as illustrated below.
 [[pattern-simple-multi-merge.png]]
-1. Structured Discriminator
-1. Blocking Discriminator
-1. Cancelling Discriminator
-1. Structured Partial Join
-1. Blocking Partial Join
-1. Cancelling Partial Join
+1. Structured Discriminator. **Yes**: the `join` process with parameters `Nj=1, Nb=# of inputs` enables this pattern. 
+1. Blocking Discriminator. **Yes**: as structured discriminator, combined with a `next` signal emitted by the `join` process after reset. 
+1. Cancelling Discriminator. **No**: cancelling of tasks (firings) is not supported at the moment.
+1. Structured Partial Join. **Yes**: the `join` process fulfills this pattern with its parameters `Nj` - number of branches to join, `Nb` - number of active branches. 
+1. Blocking Partial Join. **Yes**: as Structured Partial Join, combined with a `next` signal emitted by the `join` process after reset. 
+1. Cancelling Partial Join. **No**: cancelling of tasks (firings) is not supported at the moment.
 1. Generalised AND-Join. **Yes**: Dataflow process type naturally fulfills this pattern owing to the mechanism of queuing signals built into the HyperFlow model of computation. 
-1. Local Synchronizing Merge
-1. General Synchronizing Merge
-1. Thread Merge
-1. Thread Split
+1. Local Synchronizing Merge. **Yes**: this pattern is made possible by the `choice` and `join` connected with the `merge` control signal. This signal sets the `Nb` and `Nj` parameters of `join` to the number of branches enable by `choice` in a given firing. This is illustrated in the figure below. 
+[[pattern-merge.png]]
+1. General Synchronizing Merge. **Not supported**
+1. Thread Merge. **Yes**: this pattern can be implemented using a `choice` process, as in the AppEngine image gallery workflow where we need to wait for all image processing 'threads' to finish before we can generate the HTML file. To this end, the `MergePaths` process gets a count of items to be collected
+(`pathCnt`) and for every `thumbPath` received, it adds it to a collection, decreases the value `pathCnt`, and emits it to itself. When `pathCnt` reaches 0, the process emits the other signal (`thumbPathList`) signal, concluding the merge.
+1. Thread Split. **Yes**: the `parlevel` property of a process enables this pattern, as in the AppEngine image gallery workflow.
 1. Multiple Instances without Synchronization
 1. Multiple Instances with a Priori Design-Time Knowledge
 1. Multiple Instances with a Priori Run-Time Knowledge
