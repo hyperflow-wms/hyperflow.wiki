@@ -63,7 +63,7 @@
 [[pattern-blocking-dj.png]]
 1. Cancelling Partial Join. **No**: cancelling of tasks (firings) is not supported at the moment.
 1. Generalised AND-Join. **Yes**: Dataflow process type naturally fulfills this pattern owing to the mechanism of queuing signals built into the HyperFlow model of computation. 
-1. Local Synchronizing Merge. **Yes**: this pattern is made possible by the `choice` and `join` connected with the `merge` control signal. This signal sets the `Nb` and `Nj` parameters of `join` to the number of branches enable by `choice` in a given firing. This is illustrated in the figure below. 
+1. Local Synchronizing Merge. **Yes**: this pattern is made possible by the `choice` and `join` processes connected with the `merge` control signal. This signal sets the `Nb` and `Nj` parameters of `join` to the number of branches enable by `choice` in a given firing. This is illustrated in the figure below. 
 [[pattern-merge.png]]
 1. General Synchronizing Merge. **Not supported**
 1. Thread Merge. **Yes**: this pattern can be implemented using a `choice` process, as in the AppEngine image gallery workflow where we need to wait for all image processing 'threads' to finish before we can generate the HTML file. To this end, the `MergePaths` process gets a count of items to be collected
