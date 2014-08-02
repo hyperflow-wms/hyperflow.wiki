@@ -47,7 +47,7 @@ The `Mappers` parse tweets to retrieve keywords - URIs, user names, hash tags an
 
 Finally, the `Reducers` aggregate the pairs received from `Mappers` (in this case just count the number of keyword occurrences). Though not currently implemented, the `Reducers` could update the aggregated statistics in a database. 
 
-The full workflow can be found in the [[workflows|https://github.com/dice-cyfronet/hyperflow/blob/master/workflows/Wf_MapReduce.json]] directory. Its functions are located under [[functions/mapreduce|https://github.com/dice-cyfronet/hyperflow/blob/master/functions/mapreduce/index.js]]
+The implementation is located in the directory [[examples/TweetAnalysis|https://github.com/dice-cyfronet/hyperflow/tree/master/examples/TweetAnalysis]].
 
 You can run this workflow with the following command:
 ```
