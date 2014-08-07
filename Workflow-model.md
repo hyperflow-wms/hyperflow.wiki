@@ -17,7 +17,7 @@ function foo(ins, outs, config, cb) {
 **Description**: specify how many instances of a given input signal are required to fire a process. 
 
 **Example**:
-```
+```js
 processes: {
   "name": "Sqr"  
   "ins": [ "square:3" ]
@@ -30,7 +30,7 @@ processes: {
 **Description**: dynamically set the quantity of signals required for firing of a process. 
 
 **Example**:
-```
+```js
 processes: {
   "name": "FileListGenerator",  
   "outs": [ "file:fileCount" ]
@@ -53,7 +53,7 @@ Semantics: when process `FileListGenerator` produces one or more `file` signals,
 **Description**
 
 **Example**:
-```
+```js
 TODO
 ```
 
@@ -65,7 +65,7 @@ TODO
 **Usage**: useful for _configuration_ inputs whose values last in multiple firings. Such signals, when marked as _sticky_, conveniently need not be emitted multiple times.   
 
 **Example**:
-```
+```js
 processes: {
   "name": "Foo"  
   "ins": [ "bar" ]
@@ -82,7 +82,7 @@ processes: {
 **Usage**: useful for processes with no inputs, e.g. such that generate input signals for other processes. The firing interval can set the frequency at which such signals are produced. 
 
 **Example**:
-```
+```js
 processes: {
   "name": "Foo",
   "firingInterval": 1500
@@ -96,7 +96,7 @@ processes: {
 **Description**
 
 **Example**:
-```
+```js
 TODO
 ```
 
