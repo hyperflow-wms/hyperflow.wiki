@@ -77,14 +77,20 @@ processes: {
 **Semantics**: signal `bar` will behave as sticky in process `Foo`. 
 
 ### Firing interval ###
-**Description**
+**Description**: set a minimum time interval which needs to pass between consecutive firings of a process. 
+
+**Usage**: useful for processes with no inputs, e.g. such that generate input signals for other processes. The firing interval can set the frequency at which such signals are produced. 
 
 **Example**:
 ```
-TODO
+processes: {
+  "name": "Foo",
+  "firingInterval": 1500
+  ...
+}
 ```
 
-**Semantics**:
+**Semantics**: process `Foo` will fire not more frequently than every 1500 miliseconds. 
 
 ### Parallelism ###
 **Description**
