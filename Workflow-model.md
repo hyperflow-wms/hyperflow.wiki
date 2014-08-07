@@ -1,5 +1,18 @@
 ### Collections ###
+**Description**: a process produces or consumes multiple signals (a collection) in a single firing. 
+
+**Example 1 (producing a collection)**:
+```js
+function foo(ins, outs, config, cb) {
+  ins.sig1.data = [1, 2, 3, 4, 5]
+}
+```
+**Semantics**: function `foo` returns five instances of signal `sig1` which will be emitted **separately**. (In order to emit an array of elements as one signal, one should use: `ins[0].data = [[1, 2, 3, 4, 5]]`. 
+
+**Example 2 (consuming a collection)**: in order to consume multiple signals in a single firing, one should utilize **Signal quantities** (see examples below). 
+
 ### Signal quantity ###
+
 #### Constant signal quantity on input ####
 **Description**: specify how many instances of a given input signal are required to fire a process. 
 
@@ -14,7 +27,7 @@ processes: {
 **Semantics**: process `Sqr` needs 3 instances of signal `square` to fire.
 
 #### Variable signal quantity ####
-**Description**
+**Description**: dynamically set the quantity of signals required for firing of a process. 
 
 **Example**:
 ```
@@ -47,14 +60,21 @@ TODO
 **Semantics**:
 
 ### Sticky inputs ###
-**Description**
+**Description**: mark an input signal of a process as _sticky_. When a signal is consumed from a sticky input, it is not removed from that input queue, so that it can be consumed again. A signal arriving at a sticky input is not enqueued; instead, it replaces the signal currently associated with this input. 
+
+**Usage**: useful for _configuration_ inputs whose values last in multiple firings. Such signals, when marked as _sticky_, conveniently need not be emitted multiple times.   
 
 **Example**:
 ```
-TODO
+processes: {
+  "name": "Foo"  
+  "ins": [ "bar" ]
+  "sticky": [ "bar" ]
+  ...
+}
 ```
 
-**Semantics**:
+**Semantics**: signal `bar` will behave as sticky in process `Foo`. 
 
 ### Firing interval ###
 **Description**
