@@ -4,7 +4,8 @@
 **Example 1 (producing a collection)**:
 ```js
 function foo(ins, outs, config, cb) {
-  ins.sig1.data = [1, 2, 3, 4, 5]
+  outs.sig1.data = [1, 2, 3, 4, 5];
+  cb(outs);
 }
 ```
 **Semantics**: function `foo` returns five instances of signal `sig1` which will be emitted **separately**. (In order to emit an array of elements as one signal, one should use: `ins[0].data = [[1, 2, 3, 4, 5]]`. 
