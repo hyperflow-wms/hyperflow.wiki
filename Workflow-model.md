@@ -53,7 +53,7 @@ signals: {
 }
 ...
 ```
-Semantics: when process `FileListGenerator` produces one or more `file` signals, it will also emit the `fileCount` control signal which passes the quantity of `file` signals to the `FileProcessor` process. Consequently, `FileProcessor` will fire only after having received the specified quantity of the `file` signals. 
+Semantics: when process `FileListGenerator` produces one or more `file` signals, it will also emit the `fileCount` control signal which passes the quantity of `file` signals to the `ResultCollector` process. Consequently, `ResultCollector` will fire only after having received the specified quantity of the `result` signals. 
 
 ### Control signals ###
 **Description**
