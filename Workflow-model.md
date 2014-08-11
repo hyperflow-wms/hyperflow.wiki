@@ -38,7 +38,12 @@ processes: {
   ...
 }, {
   "name": "FileProcessor",  
-  "ins": [ "file:fileCount" ]
+  "ins": [ "file" ],
+  "outs": [ "result" ]
+  ...
+}, {
+  "name": "ResultCollector",  
+  "ins": [ "result:fileCount" ]
   ...
 }
 ...
