@@ -23,7 +23,7 @@ This workflow is expressed in a simple JSON format as follows.
     "name": "Sum",
     "type": "dataflow",
     "function": "sum",
-    "ins": [ "square:3" ],  // 3 'square' signals must be collected to fire the process
+    "ins": [ "square:3" ],  // 3 'square' signals are required to fire the process
     "outs": [ "sum" ]
   } ],
   "signals": [ {
@@ -45,7 +45,7 @@ The two functions used in the workflow are shown below. A function receives the 
 function sqr(ins, outs, config, cb) {
     var n = Number(ins.number.data[0]);
     outs.square.data = [n * n];
-    setTimeout(function() {      // random delay so that squares are computed in various order
+    setTimeout(function() {      // squares are computed in a random order
         cb(null, outs);
     }, Math.random() * 3000);
 }
