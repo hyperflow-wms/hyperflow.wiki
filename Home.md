@@ -10,32 +10,32 @@ This workflow is expressed in a simple JSON format as follows.
 
 ```js
 {
-    "name": "Wf_SumSquares",
-    "processes": [ {
-        "name": "Sqr",
-	"type": "dataflow",
-        "function": "sqr",          
-        "parlevel": 0,         // squares are computed in parallel...
-	"ordering": "true",    // ...but the results are ordered
-        "ins": [ "number" ],
-        "outs": [ "square" ]
-    }, {
-        "name": "Sum",
-	"type": "dataflow",
-        "function": "sum",
-        "ins": [ "square:3" ],  // 3 'square' signals must be collected to fire the process
-        "outs": [ "sum" ]
-    } ],
-    "signals": [ {
-        "name": "number",
-        "data": [ 1, 2, 3, 4, 5, 6 ]
-    }, {
-        "name": "square"
-    }, {
-        "name": "sum"
-    } ],
+  "name": "Wf_SumSquares",
+  "processes": [ {
+    "name": "Sqr",
+    "type": "dataflow",
+    "function": "sqr",          
+    "parlevel": 0,         // squares are computed in parallel...
+    "ordering": "true",    // ...but the results are ordered
     "ins": [ "number" ],
+    "outs": [ "square" ]
+  }, {
+    "name": "Sum",
+    "type": "dataflow",
+    "function": "sum",
+    "ins": [ "square:3" ],  // 3 'square' signals must be collected to fire the process
     "outs": [ "sum" ]
+  } ],
+  "signals": [ {
+    "name": "number",
+    "data": [ 1, 2, 3, 4, 5, 6 ]
+  }, {
+    "name": "square"
+  }, {
+    "name": "sum"
+  } ],
+  "ins": [ "number" ],
+  "outs": [ "sum" ]
 }
 ```
 
