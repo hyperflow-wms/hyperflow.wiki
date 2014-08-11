@@ -1,7 +1,7 @@
 ### Collections ###
 **Description**: a process produces or consumes multiple signals (a collection) in a single firing. 
 
-**Example 1 (producing a collection)**:
+**Example 1**: producing a collection
 ```js
 function foo(ins, outs, config, cb) {
   outs.sig1.data = [1, 2, 3, 4, 5];
@@ -10,7 +10,9 @@ function foo(ins, outs, config, cb) {
 ```
 **Semantics**: function `foo` returns five instances of signal `sig1` which will be emitted **separately**. (In order to emit an array of elements as one signal, one should use: `ins[0].data = [[1, 2, 3, 4, 5]]`. 
 
-**Example 2 (consuming a collection)**: in order to consume multiple signals in a single firing, one should utilize **Signal quantities** (see examples below). 
+**Example 2**: consuming a collection 
+
+In order to consume multiple signals in a single firing, one should utilize **Signal quantities** (see examples below). 
 
 ### Signal quantity ###
 
