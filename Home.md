@@ -2,7 +2,7 @@ HyperFlow provides a simple but powerful model of computation and execution engi
 
 Programming a workflow involves: writing its model in JSON (`workflow.json`) and implementing its functions in JavaScript (`functions.js`). 
 
-A simple workflow which consumes a sequence of numbers and produces the sum of squares of every three of them is shown below. The workflow is composed of two processes: the first one computes the squares in parallel, the second one every three squares, computes the sum, and emits it as a result. Read more about available [[process types|Process-types]], and look at [[additional workflow examples|Workflow examples]] to learn more about the HyperFlow workflow model.
+A simple workflow which consumes a sequence of numbers and produces the sum of squares of every three of them is shown below. The workflow is composed of two processes: the first one computes the squares in parallel, the second one collects every three squares, computes their sum, and emits it as a result. Read more about available [[process types|Process-types]], and look at [[additional workflow examples|Workflow examples]] to learn more about the HyperFlow workflow model.
 
 [[wf-sqrsum.png]]
 
