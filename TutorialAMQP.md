@@ -110,7 +110,7 @@ D, [2014-02-18T17:29:17.082622 #26656] DEBUG -- : Publishing event executor.read
 
 * Run the workflow!
   ```bash
-  nodejs ~/hyperflow/scripts/runwf.js -f  ~/data/0.25/workdir/dag.json -s
+  hflow run ~/data/0.25/workdir/dag.json -s
   ```
 
 * After minute or two `~/data/0.25/input/shrunken_*.jpg` should be created. Note that Hyperflow won't quit after the workflow is finished its work.
