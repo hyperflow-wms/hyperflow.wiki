@@ -35,9 +35,7 @@ make
 
 ```bash
 # We will use development branch
-git clone https://github.com/dice-cyfronet/hyperflow.git --depth 1 -b develop
-cd hyperflow
-npm install
+npm install https://github.com/dice-cyfronet/hyperflow/archive/develop.tar.gz
 ```
 
 ### Install executor
