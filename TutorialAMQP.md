@@ -85,7 +85,7 @@ D, [2014-02-18T17:29:17.082622 #26656] DEBUG -- : Publishing event executor.read
 * Convert workflow DAX do JSON:
 
   ```bash
-  nodejs ~/hyperflow/scripts/dax_convert_amqp.js 0.25/workdir/dag.xml > 0.25/workdir/dag.json
+  hflow-convert-dax 0.25/workdir/dag.xml amqpCommand > 0.25/workdir/dag.json
   ```
 * Set data path
 
