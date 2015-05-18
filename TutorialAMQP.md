@@ -41,8 +41,7 @@ npm install https://github.com/dice-cyfronet/hyperflow/archive/develop.tar.gz
 ### Install executor
 
 ```bash
-curl -O https://dl.dropboxusercontent.com/u/81819/hyperflow-amqp-executor.gem
-sudo gem2.0 install --no-ri --no-rdoc hyperflow-amqp-executor.gem # or simply gem if you are using different distribution
+sudo gem2.0 install --no-ri --no-rdoc hyperflow-amqp-executor # or gem instead of gem2.0 depending on ruby distribution
 ```
 
 ## Configuration
