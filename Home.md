@@ -43,10 +43,10 @@ The two functions used in the workflow are shown below. A function receives the 
 
 ```js
 function sqr(ins, outs, config, cb) {
-    var n = Number(ins.number.data[0]);
-    outs.square.data = [n * n];
-    setTimeout(function() {      // squares are computed in a random order
-        cb(null, outs);
+    var n = Number(ins.number.data[0]);   // reading input data
+    outs.square.data = [n * n];           // writing output data
+    setTimeout(function() {               // squares are computed in a random order
+        cb(null, outs);                   // returning output data to the workflow engine
     }, Math.random() * 3000);
 }
 
