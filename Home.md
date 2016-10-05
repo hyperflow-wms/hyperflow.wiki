@@ -52,10 +52,10 @@ function sqr(ins, outs, config, cb) {
 
 function sum(ins, outs, config, cb) {
     var sum=0.0;
-    ins.square.data.forEach(function (n) {
+    ins.square.data.forEach(function (n) {  // input data contains three numbers
         sum += n;
     });
-    outs[0].data = [ sum ];
+    outs.sum.data = [ sum ];
     console.log(sum);
     cb(null, outs);
 }
