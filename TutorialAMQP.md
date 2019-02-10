@@ -24,7 +24,7 @@ This tutorial is based on Ubuntu 14.04 preview release. Here we will assume that
 ### Install Mongage binaries
 
 ```bash
-curl -O http://pegasus.isi.edu/montage/Montage_v3.3_patched_4.tar.gz
+wget http://pegasus.isi.edu/montage/Montage_v3.3_patched_4.tar.gz
 tar zxvf Montage_v3.3_patched_4.tar.gz
 cd Montage_v3.3_patched_4
 make
