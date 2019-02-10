@@ -77,7 +77,7 @@ D, [2014-02-18T17:29:17.082622 #26656] DEBUG -- : Publishing event executor.read
   ```bash
   mkdir data
   cd data
-  curl -O https://gist.github.com/kfigiela/9075623/raw/dacb862176e9d576c1b23f6a243f9fa318c74bce/bootstrap.sh && chmod +x bootstrap.sh
+  wget https://gist.github.com/kfigiela/9075623/raw/dacb862176e9d576c1b23f6a243f9fa318c74bce/bootstrap.sh && chmod +x bootstrap.sh
   ./bootstrap.sh 0.25
   ```
   
