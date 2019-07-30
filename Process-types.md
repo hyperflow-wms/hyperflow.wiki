@@ -13,47 +13,6 @@ This is the default process behavior: (i) wait for all data input signals; (ii) 
 **Function**:
 * `ins` and `outs` arrays contain, respectively, all data inputs and information on all data outputs (`ins[0]` contains in1, `outs[0]` contains out1, etc.).
 
-
-### Foreach (serial/parallel)
-A foreach process waits for any of its data input signals, invokes its function passing this signal, and emits the corresponding output signal. In serial version of the foreach the input signals are processed synchronously and in order, while in parallel foreach they are processed asynchronously, without order.
-
-[[task-foreach.png]]
-
-**Inputs**:
-* At least one data input
-* Data inputs must be assigned to the first N ports
-* Optional "next" signal
-* Optional "done" signal
-
-**Outputs**:
-* Exactly the same number of data outputs as data inputs
-* Data outputs must be assigned to the first N ports
-* Optional "next" signal
-* Optional "done" signal
-
-**Function**:
-* `ins` and `outs` arrays contain exactly one element: the currently processed data input and corresponding data output.
-
-### Splitter
-A splitter process consumes a single data input and emits a sequence of data outputs. The function associated with the splitter must behave in a special way: its successive invocations should return
-consecutive data outputs, and when there are no more data outputs left, the function should return `null`. A typical application for this pattern is the splitting of data into chunks. Note that a regular dataflow process can also be used for this: it would have to generate all the chunks in one step and produce an array of signals representing these chunks. Splitter is useful in particular in combination with the next input port, in which case it allows one to control the pace at which the chunks are produced.
-
-[[task-splitter.png]]
-
-**Inputs**:
-* Exactly ONE data input (data to be splitted); it MUST be the first input in the list
-* Mandatory "next" signal (triggers emission of the next chunk)
-* Optional "done" signal
-
-**Outputs**:
-* Must have exactly ONE data port (emits consecutive chunks of input); it must be the first output port
-* Optional "next" signal (emitted after a chunk is emitted to the data port)
-* Optional "done" signal
-
-**Function**:
-* `ins` and `outs` always contain the single input and the single output data element of the task. 
-* Each invocation of `f(x)` should return the next chunk of data `x` or `null` if there are no more chunks
-* The process does not specify how to split the data - it's baked into the the function (e.g. split file into lines, collection into items, etc.)
  
 ### Choice
 A choice process behaves similarly to dataflow but in each firing it may emit only some or none of its output signals. To this end, the function of the choice task must explicitly set a flag to denote which of the outputs should be emitted. This behavior is very useful for such patterns as conditional execution, data filtering or data routing
