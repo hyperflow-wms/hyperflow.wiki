@@ -1,6 +1,6 @@
-##Evaluation of HyperFlow with respect to workflow pattern support (http://www.workflowpatterns.com)##
+## Evaluation of HyperFlow with respect to workflow pattern support (http://www.workflowpatterns.com)
 
-###Control patterns###
+### Control patterns
 
 1. Sequence. **Yes**: a signal exchanged between two processes automatically establishes a sequence. 
 1. Parallel Split. **Yes**: for example, a `dataflow` process with multiple outputs connected to different processes automatically splits the execution into parallel branches.
@@ -50,7 +50,7 @@
 1. Transient Trigger
 1. Persistent Trigger
 
-###Data patterns###
+### Data patterns
 1. Task Data. **Yes**: all variables defined inside the function of a process (implemented in JavaScript) are only visible by a given process. 
 1. Block Data. 
 1. Scope Data
