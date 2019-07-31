@@ -4,7 +4,7 @@
 
 1. Sequence. **Yes**: a signal exchanged between two processes automatically establishes a sequence. 
 1. Parallel Split. **Yes**: for example, a `dataflow` process with multiple outputs connected to different processes automatically splits the execution into parallel branches.
-1. Synchronization. **Yes**: a `dataflow` process synchronizes all branches of execution associated with its input ports. 
+1. Synchronization. **Yes**: a `dataflow` process synchronizes all branches of execution associated with its inputs. 
 1. Exclusive Choice. **Yes**: this pattern is enabled by a `choice` process whose function evaluates the condition and sets the `condition` flag for one of the output signals. 
 1. Simple Merge. **Yes**: both simple and multi-merge can be implemented by having multiple processes produce the same signal to another process (multiple-sources-single-sink, see Multi-Merge pattern below for illustration).
 1. Multi-Choice. **Yes**: the `choice` process type enables this pattern.
