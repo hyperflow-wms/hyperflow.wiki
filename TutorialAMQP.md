@@ -21,7 +21,7 @@ This tutorial is based on Ubuntu 14.04 preview release. Here we will assume that
 * Git
   * `sudo apt-get install git`
 
-### Install Mongage binaries
+### Install Montage binaries
 
 ```bash
 wget http://pegasus.isi.edu/montage/Montage_v3.3_patched_4.tar.gz
