@@ -9,7 +9,7 @@ workflow.config.jobAgglomerations.json:
 [
   {
     "matchTask": ["mProject"],
-    "size": 6,
+    "size": 2,
     "timeoutMs": 3000
   },
   {
@@ -19,13 +19,13 @@ workflow.config.jobAgglomerations.json:
   },
   {
     "matchTask": ["mBackground"],
-    "size": 6,
+    "size": 3,
     "timeoutMs": 3000
   }
 ]
 ```
 
-This configuration sets rules for agglomeration of different types of jobs. For example, `mProjectPP` jobs will be gathered into groups of size six, or for 3 seconds, whichever comes first.
+This configuration sets rules for agglomeration of different types of jobs. For example, `mDiffFit` jobs will be gathered into groups of size six, or for 3 seconds, whichever comes first.
 
 The following example shows the execution traces of Montage2 workflow of size 1.0 (4400+ jobs) with and without agglomeration. Note the drastical difference in the execution times (600 vs. 1800s). Because the workflow has many very small jobs (1-2 seconds), high parallelism cannot be achieved without agglomeration because the creation of Kubernetes Pods takes a comparable time.
 
