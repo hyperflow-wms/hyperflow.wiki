@@ -29,7 +29,6 @@ This configuration sets rules for agglomeration of different types of jobs. For 
 
 The following example shows the execution traces of Montage2 workflow of size 1.0 (4400+ jobs) with and without agglomeration, on a Kubernetes cluster with 8 nodes, each with 8 vCPUs. Note the drastical difference in the execution times (600 vs. 1800 seconds). Because the workflow has many very small jobs (1-2 seconds), high parallelism cannot be achieved without agglomeration because the creation of Kubernetes Pods takes a comparable time.
 
-[[montage2-1.0-agglom-2-6-3.png]]
-[[montage2-1.0-no-agglom.png]]
-
+[[montage2-1.0-agglom-2-6-3.png|width=1000px|align=right]]
+[[montage2-1.0-no-agglom.png|width=1500px|align=left]]
 
