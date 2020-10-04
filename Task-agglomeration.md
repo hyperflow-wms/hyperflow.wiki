@@ -8,7 +8,7 @@ workflow.config.jobAgglomerations.json:
 
 [
   {
-    "matchTask": ["mProjectPP"],
+    "matchTask": ["mProject"],
     "size": 6,
     "timeoutMs": 3000
   },
