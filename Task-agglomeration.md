@@ -1,4 +1,4 @@
-Task agglomeration allows for submitting groups of tasks for execution. This may be particularly useful for small tasks for which job creation time is comparable to job execution time. HyperFlow provides a generic [job buffering]() mechanism which can be used to implement task agglomeration in a particular computing infrastructure. Currently it is implemented for Kubernetes clusters:
+Task agglomeration allows for submitting groups of tasks for execution. This may be particularly useful for small tasks for which job creation time is comparable to job execution time. HyperFlow provides a generic [job buffering]() mechanism which can be used to implement task agglomeration in a particular computing infrastructure. Currently it is implemented for Kubernetes clusters as follows:
 * [k8sCommand](https://github.com/hyperflow-wms/hyperflow/blob/master/functions/kubernetes/k8sCommand.js) function uses job buffering to submit multiple jobs as a single Pod (Kubernetes Job)
 * [HyperFlow job executor](https://github.com/hyperflow-wms/hyperflow-job-executor) can execute [arrays of jobs](https://github.com/hyperflow-wms/hyperflow-job-executor#running-jobs) (sequentially)
 
@@ -25,6 +25,11 @@ workflow.config.jobAgglomerations.json:
 ]
 ```
 
-This configuration sets rules for agglomeration of different types of jobs. For example, groups of `mProjectPP` jobs will be submitted as soon as they reach size of 6, or 3 seconds pass, whichever comes first.
+This configuration sets rules for agglomeration of different types of jobs. For example, `mProjectPP` jobs will be gathered into groups of size six, or for 3 seconds, whichever comes first.
 
-The following example shows execution trace of a Montage2 workflow size 1.0 (4400+ jobs) with and without agglomeration.   
+The following example shows the execution traces of Montage2 workflow of size 1.0 (4400+ jobs) with and without agglomeration. Note the drastical difference in the execution times (600 vs. 1800s). Because the workflow has many very small jobs (1-2 seconds), high parallelism cannot be achieved without agglomeration because the creation of Kubernetes Pods takes a comparable time.
+
+[[montage2-1.0-agglom-2-6-3.png]]
+[[montage2-1.0-no-agglom.png]]
+
+
