@@ -17,7 +17,7 @@ The following command runs a workflow recovering its state from the journal:
 
 ```hflow recover <journal_file>```
 
-The workflow will continue running from the point where it was interrupted. 
+The workflow will be "replayed" from the recovery log and then will continue running from the point where the log has ended. 
 
 Such a recovered run is also persisted in a new journal file! 
 
@@ -53,6 +53,13 @@ For example, in the recovery mode the function may:
 - examine the `outs` array and decide if it is necessary to re-execute the job or simply invoke `cb(null, outs)` without doing anything. 
 - re-compute internal state accumulated across multiple firings (stateful workflow activity)
 
-## Configuration of recovery
+## Advanced: smart re-run
+Sometimes you may want to partially replay and partially re-run a previous workflow run using a recovery log, e.g. because some software used in the workflow has been updated. HyperFlow provides a tool called `hflow-recovery-analysis` which annotates an existing recovery log with information on which tasks need re-execution based on a configuration file consisting of the following entries:
 
-TODO
+```
+changed: {
+  selector: <spec>
+  value: <value>
+}
+```
+Each entry specifies one or more workflow objects (processes or data) that have been changed. For example `{ "selector": "process.name", "value": "foo" }` selects all processes whose name is `foo`. Consequently all tasks invoked by such processes and their successors will be re-executed. 
