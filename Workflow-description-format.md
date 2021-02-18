@@ -1,20 +1,29 @@
 ### Workflow graph structure
-HyperFlow uses a simple JSON format to describe workflows. The graph structure is expressed as follows:
+HyperFlow uses a simple JSON format to describe workflows. The format of the file has a very simple structure:
 
 ```
 {
+  "name": "Hello",         // name of the workflow
+  "processes": [ ... ],    // array of vertices of the workflow graph (called "processes")
+  "signals": [ ... ]       // array of edges of the workflow graph (called "signals")
+}
+```
+
+For example this structure:
+```
+{
     "name": "Hello",
-    "processes": [ {        // nodes of the graph 
-        "name": "Node_0", 
-	"ins": [ 0 ],       // input edges ("signals") (indexes in the "signals" table)
+    "processes": [ {        
+        "name": "Node_0",   // name of the "process" (should be unique)
+	"ins": [ 0 ],       // input edges ("signals") (array of indexes in the "signals" array)
         "outs": [ 1 ]       // output edges                                      
     }, {
         "name": "Node_1",
 	"ins": [ 1 ],
         "outs": [ 2 ]
     } ],
-    "signals": [ {          // edges of the graph
-        "name": "sig_0"
+    "signals": [ {          
+        "name": "sig_0"     // name of the signal (should be unique)
     }, {
         "name": "sig_1"
     }, {
@@ -23,7 +32,7 @@ HyperFlow uses a simple JSON format to describe workflows. The graph structure i
 }
 ```
 
-This describes the following graph:
+describes the following graph:
 
 [[graph-simple.png|width=400px|align=right]]
 
