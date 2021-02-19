@@ -64,61 +64,7 @@ In order to run it one needs Twitter API credentials configured in file `twitter
 }
 ```
 
-### Example 2: Grep File ###
-The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this example are: **control signals** and **sticky ports**.
-
-[[wf-grepfile.png]]
-
-**Control signals**, contrary to data signals, are __pure__, i.e. they do not have 'value', just occur or not. In HyperFlow, every signal with attribute ``control: true`` is considered a control signal. Control signals differ from data signals as follows:
-* they are not passed to the function of the process,
-* control signals with certain names have special influence on the behavior of most processes.
-
-Currently two names of control signals are distinguished: **next** and **done**; their semantics is as follows:
-   1. ``next`` signal: 
-* if present as __input__, it is required for the process to fire (even if all required data signals are ready);
-* if present as __output__, it is emitted after every firing of the process.
-   1. ``done`` signal:
-* if present as __input__, it will cause the process to terminate right after the currently ongoing firing is finished; 
-* if present as __output__, it is emitted right before the process terminates.
-
-A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, successive lines of the file will be produced only after **match** is ready to process them. 
-
-Every input signal of a process can be declared **sticky**. Note that it is an attribute of a process input port, not the signal itself. Signals arriving on sticky ports are processed in a different way than other signals: 
-* When a signal is consumed from a sticky port, it is not removed from the input port (it can be consumed again immediately);
-* When a signal arrives at a sticky port, it is not queued; instead, it replaces the current signal. 
-
-Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occasionally). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
-
-
-### Example 3: Batch processing using AppEngine ###
-The following workflow creates an image gallery for all images in a given directory tree. To this end, first thumbnails of all images are created, and then a simple HTML page is generated. This is a typical example of batch processing of a collection of files. In this case, the batch jobs are delegated to an external cloud - Google AppEngine. 
-
-[[wf-appengine.png]]
-
-The first process of the workflow (``GetImageList``) searches a directory tree and generates a sequence of signals containing image paths. Next, for every such signal the following sequence of steps is performed:
-* the image is uploaded to the AppEngine Blobstore (``UploadImage``);
-* an Appengine task is created which gets the image from the Blobstore, creates its thumbnail and writes it back to the Blobstore (``ResizeImage``);
-* the image thumbnail is downloaded to a local disk (``DownloadImage``).
-
-All images are **processed in parallel** which is achieved using the ``parlevel`` parameter, for example:
-```js
-{
-  "name": "UploadImage",
-  "type": "dataflow",
-  "function": "uploadImage",
-  "parlevel": 0,
-  "ins": [ "image_path" ],
-  "outs": [ "image_id" ]
-}
-```
-Normally signals are processed synchronously by a process: they are consumed from input ports, the process invokes the function, waits for the function's callback, emits the output signals, and **only then** it moves to processing the next set of input signals. The ``parlevel`` parameter changes this behavior to asynchronous: the process does not wait for the callback, but immediately is ready for the next firing as long as there are required signals waiting on input ports. In this way **multiple firings of a process can happen in parallel**. How many firings are exactly allowed to run concurrently is specified by the value of the ``parlevel`` parameter (``0`` means no limits, while ``1`` is equivalent to synchronous processing). 
-
-Note that process ``GenerateHTML`` will not be fired until all images have been processed. To this end, 
-process ``GetImageList`` has the following line: ``"outs": [ "imagePath:imageCount" ]``, while process ``GenerateHTML`` has one which looks as follows:  ``"ins": [ "pathHtml", "imageAndThumbPath:imageCount" ]``. Note the same tag ``imageCount`` used in both cases. This is the **signal quantity tag**, which is in fact the name of a ``count`` control signal. This tag/signal relates the count of signal instances produced in a single firing of a process (``GetImageList``) with the count of input signal which are required to fire another process (``GenerateHTML``). 
-
-Using the terminology of [[workflow patterns|http://www.workflowpatterns.com]], ``parlevel`` enables the [[Thread split|http://www.workflowpatterns.com/patterns/control/new/wcp42.php]] pattern. The inverse counterpart of Thread Split is the [[Thread Merge|http://www.workflowpatterns.com/patterns/control/new/wcp41.php]] pattern: while Thread Split allows one to split up the workflow into multiple parallel tasks, the job of Thread Merge is to wait for these tasks to finish before moving further. 
-
-### Example 4: Scientific workflow: Montage ###
+### Example 2: Scientific workflow: Montage ###
 This example shows a typical large-scale resource-intensive scientific workflow: **Montage**. It demonstrates how workflow tasks can be submitted to an external computing infrastructure, in this case a cloud. Montage produces very large mosaic images of the sky. It does that by executing a large pipeline of tasks (mainly image manipulation) whose number, depending on the size of the target image, may easily reach 10,000 as in the example below. In HyperFlow, each Montage task is modeled as a separate `dataflow` process which fires only once. All processes invoke the same function: `amqp_command` which actually submits a task to a message queue and waits on the same queue for the notification of task completion. The tasks are picked up by Montage workers running on virtual machines deployed on cloud infrastructure. 
 
 ```js
@@ -165,3 +111,59 @@ In the `workflows` directory there are examples of Montage workflows which only 
 hflow run examples/Montage143 -s
 ```
 In order to run the Montage workflow with AMQP executor, read this [[tutorial|https://github.com/dice-cyfronet/hyperflow/wiki/TutorialAMQP]].
+
+
+### Example 3: Batch processing using AppEngine (deprecated because of using old Google APIs)
+The following workflow creates an image gallery for all images in a given directory tree. To this end, first thumbnails of all images are created, and then a simple HTML page is generated. This is a typical example of batch processing of a collection of files. In this case, the batch jobs are delegated to an external cloud - Google AppEngine. 
+
+[[wf-appengine.png]]
+
+The first process of the workflow (``GetImageList``) searches a directory tree and generates a sequence of signals containing image paths. Next, for every such signal the following sequence of steps is performed:
+* the image is uploaded to the AppEngine Blobstore (``UploadImage``);
+* an Appengine task is created which gets the image from the Blobstore, creates its thumbnail and writes it back to the Blobstore (``ResizeImage``);
+* the image thumbnail is downloaded to a local disk (``DownloadImage``).
+
+All images are **processed in parallel** which is achieved using the ``parlevel`` parameter, for example:
+```js
+{
+  "name": "UploadImage",
+  "type": "dataflow",
+  "function": "uploadImage",
+  "parlevel": 0,
+  "ins": [ "image_path" ],
+  "outs": [ "image_id" ]
+}
+```
+Normally signals are processed synchronously by a process: they are consumed from input ports, the process invokes the function, waits for the function's callback, emits the output signals, and **only then** it moves to processing the next set of input signals. The ``parlevel`` parameter changes this behavior to asynchronous: the process does not wait for the callback, but immediately is ready for the next firing as long as there are required signals waiting on input ports. In this way **multiple firings of a process can happen in parallel**. How many firings are exactly allowed to run concurrently is specified by the value of the ``parlevel`` parameter (``0`` means no limits, while ``1`` is equivalent to synchronous processing). 
+
+Note that process ``GenerateHTML`` will not be fired until all images have been processed. To this end, 
+process ``GetImageList`` has the following line: ``"outs": [ "imagePath:imageCount" ]``, while process ``GenerateHTML`` has one which looks as follows:  ``"ins": [ "pathHtml", "imageAndThumbPath:imageCount" ]``. Note the same tag ``imageCount`` used in both cases. This is the **signal quantity tag**, which is in fact the name of a ``count`` control signal. This tag/signal relates the count of signal instances produced in a single firing of a process (``GetImageList``) with the count of input signal which are required to fire another process (``GenerateHTML``). 
+
+Using the terminology of [[workflow patterns|http://www.workflowpatterns.com]], ``parlevel`` enables the [[Thread split|http://www.workflowpatterns.com/patterns/control/new/wcp42.php]] pattern. The inverse counterpart of Thread Split is the [[Thread Merge|http://www.workflowpatterns.com/patterns/control/new/wcp41.php]] pattern: while Thread Split allows one to split up the workflow into multiple parallel tasks, the job of Thread Merge is to wait for these tasks to finish before moving further. 
+
+
+### Example 4: Grep File ### (deprecated, splitter process type no longer exists)
+The next workflow performs a 'grep' on a text file: it reads the file line by line, matches each line against a regular expression, and emits the matching lines as results (as well as prints them). Features of the HyperFlow model demonstrated in this example are: **control signals** and **sticky ports**.
+
+[[wf-grepfile.png]]
+
+**Control signals**, contrary to data signals, are __pure__, i.e. they do not have 'value', just occur or not. In HyperFlow, every signal with attribute ``control: true`` is considered a control signal. Control signals differ from data signals as follows:
+* they are not passed to the function of the process,
+* control signals with certain names have special influence on the behavior of most processes.
+
+Currently two names of control signals are distinguished: **next** and **done**; their semantics is as follows:
+   1. ``next`` signal: 
+* if present as __input__, it is required for the process to fire (even if all required data signals are ready);
+* if present as __output__, it is emitted after every firing of the process.
+   1. ``done`` signal:
+* if present as __input__, it will cause the process to terminate right after the currently ongoing firing is finished; 
+* if present as __output__, it is emitted right before the process terminates.
+
+A useful pattern for the ``next`` signal is to control the pace at which signals are produced so that overflow of signal queues can be avoided. In the 'Grep File' workflow, the signal ``next`` is connected from the output of **match** to the input of **getLine**. As a result, successive lines of the file will be produced only after **match** is ready to process them. 
+
+Every input signal of a process can be declared **sticky**. Note that it is an attribute of a process input port, not the signal itself. Signals arriving on sticky ports are processed in a different way than other signals: 
+* When a signal is consumed from a sticky port, it is not removed from the input port (it can be consumed again immediately);
+* When a signal arrives at a sticky port, it is not queued; instead, it replaces the current signal. 
+
+Sticky ports are useful for such inputs of a process that do not change during the process' lifetime (or change only occasionally). This is the case with the regular expression in the 'Grep File' workflow, therefore the ``regexp`` signal is declared as sticky for the ``match`` process. Consequently, it conveniently can be sent only once to the ``match`` process. 
+
