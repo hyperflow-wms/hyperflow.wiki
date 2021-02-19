@@ -23,7 +23,7 @@ This workflow is expressed in a simple JSON format as follows.
     "name": "Sum",
     "type": "dataflow",
     "function": "sum",
-    "ins": [ "square:3" ],  // 3 'square' signals are required to fire the process
+    "ins": [ "square:3" ],  // 3 'square' signals are required to activate the process
     "outs": [ "sum" ]
   } ],
   "signals": [ {
