@@ -48,6 +48,18 @@ describes the following graph:
 }
 ```
 
+`name` (string, mandatory) - unique name of the process
+
+`type` (string, optional) - [type of the process](https://github.com/hyperflow-wms/hyperflow/wiki/Process-types) (default value: `dataflow`)
+
+`function` (string, mandatory) - name of the [JavaScript function](https://github.com/hyperflow-wms/hyperflow/wiki) that will be invoked when the process is activated
+
+`parlevel` (integer, optional) - a number denoting how many activations of the process can be executed concurrently (default `1`, `0` means infinite). See [`Sqrsum`](https://github.com/hyperflow-wms/hyperflow/wiki) example.
+
+`ordering` (string `true` or `false`, optional) - a flag denoting whether outputs of concurrent activations of a process should be ordered or not. See [`Sqrsum`](https://github.com/hyperflow-wms/hyperflow/wiki) example.
+
+`firingLimit` (integer, optional) - a number denoting the maximum number of activations of this process (unbounded if undefined)
+
 ### Workflow edges: signals
 ```
 {
