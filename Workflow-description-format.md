@@ -60,6 +60,8 @@ describes the following graph:
 
 `firingLimit` (integer, optional) - a number denoting the maximum number of activations of this process (unbounded if undefined)
 
+`firintInterval` (integer, optional) - time interval (in miliseconds) at which the process should be activated (only relevant for processes with no input signals, see [Streaming Map/Reduce example](https://github.com/hyperflow-wms/hyperflow/wiki/Workflow-examples#example-1-streaming-mapreduce).
+
 ### Workflow edges: signals
 ```
 {
