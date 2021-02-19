@@ -36,6 +36,8 @@ describes the following graph:
 
 [[graph-simple.png|width=400px|align=right]]
 
+<b>Note</b> that in HyperFlow the workflow graph is a <b>multigraph</b> which means that a given pair of vertices may be connected by multiple edges. For example, each edge may denote a file that is produced by one task and consumed by another.  
+
 
 ### Workflow vertices: processes
 ```
